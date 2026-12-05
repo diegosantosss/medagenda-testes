@@ -2,11 +2,11 @@
 
 ## Execução conferida
 
-Em 05/12/2026, duas execuções independentes do commit `48ee2a61ef70dcfae0c2e7d67feb93f0a58be531` produziram os mesmos resultados.
+Em 05/12/2026, duas execuções independentes do commit `d159f0e721d10c94303bc560a306dd88c7e5a99e` produziram os mesmos resultados. A rodada anterior tinha 164 testes de API. A extensão acrescentou 21 verificações de leitura, horários e acesso a documentos, todas aprovadas nas duas execuções.
 
 | Suíte | Executados | Aprovados | Reprovados | Pendentes |
 | --- | --- | --- | --- | --- |
-| API com Jest e Supertest | 164 | 131 | 33 | 0 |
+| API com Jest e Supertest | 185 | 152 | 33 | 0 |
 | BDD com Cucumber | 4 | 1 | 3 | 0 cenários pendentes |
 
 No BDD, dois passos de verificação posteriores ficaram sem execução porque a asserção anterior do cenário falhou. Os quatro cenários foram iniciados e classificados. O Esquema do Cenário de RN08 gera duas execuções, além dos cenários RN12 e RN13.
@@ -16,6 +16,12 @@ Os 33 casos reprovados foram agrupados em 28 defeitos, unificando variações da
 - [Execução por push](https://github.com/diegosantosss/medagenda-testes/actions/runs/47537461360)
 - [Execução do Pull Request](https://github.com/diegosantosss/medagenda-testes/actions/runs/47537463908)
 - [Evidências da execução por push](https://github.com/diegosantosss/medagenda-testes/actions/runs/47537461360/artifacts/15940191420)
+
+As execuções da cobertura ampliada estão disponíveis abaixo.
+
+- [185 casos — execução por push](https://github.com/diegosantosss/medagenda-testes/actions/runs/47538071200)
+- [185 casos — execução do Pull Request](https://github.com/diegosantosss/medagenda-testes/actions/runs/47538075262)
+- [Evidências completas da cobertura ampliada](https://github.com/diegosantosss/medagenda-testes/actions/runs/47538071200/artifacts/15940366865)
 
 ## Defeitos confirmados
 

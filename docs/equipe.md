@@ -13,6 +13,13 @@ A aplicação do professor está em `app/`. O manifesto `source-sha256.json` per
 
 Cada pessoa confirma seu escopo antes de iniciar. Esta tabela organiza responsabilidades futuras e não declara contribuições já realizadas.
 
+As tarefas estão registradas para acompanhamento.
+
+- [Diego — base, API, BDD e CI](https://github.com/diegosantosss/medagenda-testes/issues/33)
+- [Roberto — E2E e PDFs](https://github.com/diegosantosss/medagenda-testes/issues/30)
+- [Juan — plano, casos e exploração](https://github.com/diegosantosss/medagenda-testes/issues/31)
+- [Nicolas — testes não funcionais](https://github.com/diegosantosss/medagenda-testes/issues/32)
+
 ## Fluxo de trabalho
 
 1. Criar branch a partir da base integrada, como `feature/roberto-e2e`, `feature/juan-plano` e `feature/nicolas-nao-funcionais`.
