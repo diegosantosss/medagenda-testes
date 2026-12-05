@@ -1,0 +1,7 @@
+services:
+  api:
+    environment:
+      MONGO_URL: mongodb://mongo:27017/medagenda_qa
+      IA_API_KEY: ""
+      NODE_ENV: test
+      SEED_AO_INICIAR: "false"

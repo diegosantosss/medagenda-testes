@@ -1,0 +1,76 @@
+name: Validação do MedAgenda
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: medagenda-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-bdd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      API_URL: http://localhost:3000
+      TEST_MONGO_URL: mongodb://localhost:27017/medagenda_qa
+      ALLOW_TEST_FIXTURES: medagenda_qa
+      TZ: America/Sao_Paulo
+      COMPOSE_PROJECT_NAME: medagenda-qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar ferramentas de teste
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Conferir a aplicação fornecida
+        run: npm run verify:source
+      - name: Subir o MedAgenda
+        run: |
+          mkdir -p reports/api reports/bdd reports/http
+          docker compose -f app/docker-compose.yml -f compose.test.yml up -d --build
+          npm run wait:api
+          docker compose -f app/docker-compose.yml -f compose.test.yml exec -T api npm run seed
+      - name: Executar testes de API
+        id: api
+        continue-on-error: true
+        run: npm run test:api
+      - name: Executar cenários BDD
+        id: bdd
+        if: ${{ !cancelled() && steps.api.outcome != 'skipped' }}
+        continue-on-error: true
+        run: npm run test:bdd
+      - name: Guardar logs e identificação da execução
+        if: always()
+        run: |
+          mkdir -p reports
+          docker compose -f app/docker-compose.yml -f compose.test.yml logs --no-color > reports/compose.log 2>&1
+          docker compose -f app/docker-compose.yml -f compose.test.yml ps -a > reports/services.txt 2>&1
+          git rev-parse HEAD > reports/commit.txt
+          cp package-lock.json reports/package-lock.json
+          node scripts/summarize.cjs
+      - name: Publicar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medagenda-api-bdd-${{ github.run_id }}
+          path: reports/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Encerrar ambiente de teste
+        if: always()
+        run: docker compose -f app/docker-compose.yml -f compose.test.yml down -v
+      - name: Conferir resultado das suítes
+        if: always()
+        env:
+          API_RESULT: ${{ steps.api.outcome }}
+          BDD_RESULT: ${{ steps.bdd.outcome }}
+        run: |
+          test "$API_RESULT" = success
+          test "$BDD_RESULT" = success
