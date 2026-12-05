@@ -83,7 +83,7 @@ Os [resultados conferidos de API e BDD](docs/validacao-api-bdd.md) registram dua
 
 A [divisão proposta e o fluxo de integração](docs/equipe.md) descrevem as pastas, os responsáveis e as pendências. E2E, conteúdo de PDFs, desempenho, acessibilidade, compatibilidade e sessões exploratórias precisam de suas respectivas execuções e evidências antes da entrega final.
 
-Cada branch deve ser revisada por Pull Request. Preserve o histórico e as branches dos integrantes. Resultados só entram no documento final depois de executados e conferidos.
+Cada integrante cria sua branch a partir da `develop` atualizada e abre Pull Request para `develop`. A base compartilhada entra primeiro nessa branch. Depois que as quatro partes estiverem integradas e validadas em conjunto, um Pull Request final leva `develop` para `main`. Preserve o histórico e as branches dos integrantes. Resultados só entram no documento final depois de executados e conferidos.
 
 ## Registro de defeitos
 

@@ -22,10 +22,15 @@ As tarefas estão registradas para acompanhamento.
 
 ## Fluxo de trabalho
 
-1. Criar branch a partir da base integrada, como `feature/roberto-e2e`, `feature/juan-plano` e `feature/nicolas-nao-funcionais`.
-2. Trabalhar nas pastas combinadas, preservando a aplicação original e as alterações dos colegas.
-3. Abrir Pull Request com descrição da alteração, comando executado e link de evidência. Preservar a branch após a integração.
-4. Revisar cada requisito antes de considerar a tarefa concluída.
+1. Integrar primeiro a base compartilhada na `develop`, pelo Pull Request da implementação inicial.
+2. Cada integrante cria sua branch a partir da `develop` atualizada, como `feature/roberto-e2e`, `feature/juan-plano` e `feature/nicolas-nao-funcionais`.
+3. Trabalhar nas pastas combinadas, preservando a aplicação original e as alterações dos colegas.
+4. Abrir Pull Request da branch individual para `develop`, com descrição da alteração, comando executado e link de evidência. Revisar os requisitos e a execução antes de integrar. Preservar a branch após a integração.
+5. Atualizar as branches individuais a partir da `develop` quando houver alterações compartilhadas necessárias.
+6. Depois das quatro partes integradas, executar a validação conjunta na `develop` e conferir relatórios, rastreabilidade, evidências e defeitos conhecidos.
+7. Abrir um Pull Request final de `develop` para `main`, com os resultados consolidados. A equipe revisa essa versão antes da integração final.
+
+`develop` reúne as entregas durante o trabalho. `main` recebe a versão consolidada para a entrega. Cada Pull Request registra a contribuição e sua revisão. Falhas da aplicação fornecida precisam estar reproduzidas e documentadas; falhas na infraestrutura ou nos próprios testes precisam ser resolvidas antes da integração.
 
 As suítes usam um ambiente local por pessoa. Executar o seed apenas entre rodadas, com todas as suítes paradas. Os testes de API e BDD devem rodar em sequência porque usam dados no mesmo banco e os relatórios podem abranger consultas de outros cenários.
 
