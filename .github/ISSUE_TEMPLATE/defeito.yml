@@ -1,0 +1,50 @@
+name: Defeito do MedAgenda
+description: Registrar comportamento observado durante os testes
+title: "DEF-000 · "
+body:
+  - type: input
+    id: requirement
+    attributes:
+      label: Requisito e caso de teste
+      placeholder: RN07 · API-C04
+    validations:
+      required: true
+  - type: input
+    id: classification
+    attributes:
+      label: Severidade e prioridade
+      placeholder: Alta / Alta
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente e pré-condições
+      description: Commit, data, fuso, navegador ou API, perfil e dados fictícios utilizados.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado obtido e frequência
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidências
+      description: Link do relatório, log, resposta da API, print ou PDF. Remova tokens e senhas.
+    validations:
+      required: true

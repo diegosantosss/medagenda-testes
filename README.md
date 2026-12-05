@@ -1,6 +1,6 @@
 # MedAgenda — plano de testes e validação
 
-Repositório do trabalho de Teste de Software da Unifacisa (2026.2). O MedAgenda é uma aplicação de referência fornecida pelo professor para simular a rotina de uma clínica. O trabalho avalia o comportamento do sistema e reúne os artefatos de teste da equipe.
+Trabalho de Teste de Software da Unifacisa, semestre 2026.2. O grupo valida a aplicação de referência fornecida pelo professor, registra os defeitos observados e fundamenta o parecer final com resultados de execução.
 
 ## Escopo
 
@@ -9,47 +9,86 @@ Repositório do trabalho de Teste de Software da Unifacisa (2026.2). O MedAgenda
 - Atendimento, prontuário, notificações, PDFs, relatórios e assistente virtual.
 - Segurança, desempenho, acessibilidade, compatibilidade e tratamento de erros.
 
-A aplicação fornecida é a referência para os testes. A equipe mantém seus artefatos neste repositório e registra defeitos sem modificar o código da aplicação.
+O código fornecido está em `app/`. Os testes e a configuração do ambiente de QA ficam fora dessa pasta. `npm run verify:source` compara os arquivos originais com o manifesto SHA-256.
 
-## Ambiente local
+## Ambiente de teste
 
-Pré-requisitos: Docker com Compose e o pacote `medagenda.zip` disponibilizado no Canvas. Extraia o pacote e execute na pasta que contém `docker-compose.yml`:
-
-```sh
-docker compose up --build
-```
-
-| Serviço | Endereço local |
-| --- | --- |
-| Interface React | `http://localhost:8080` |
-| API Node.js | `http://localhost:3000/api` |
-| Saúde da API | `http://localhost:3000/api/saude` |
-| MongoDB | `mongodb://localhost:27017/medagenda` |
-
-Use as contas fictícias do guia da disciplina. Para restaurar os dados locais entre rodadas, execute:
+Pré-requisitos: Node.js 20 ou superior e Docker com Compose em execução. Execute os comandos na raiz do repositório.
 
 ```sh
-docker compose exec api npm run seed
+npm install
+docker compose -f app/docker-compose.yml -f compose.test.yml up -d --build
+npm run wait:api
+docker compose -f app/docker-compose.yml -f compose.test.yml exec -T api npm run seed
 ```
 
-O comando restaura a massa de teste e recalcula as datas de exemplo. Para cenários que dependem do calendário, derive a data do dia da execução e registre o horário usado.
-
-## Etapas
-
-| Etapa | Trabalho previsto |
+| Serviço | Endereço |
 | --- | --- |
-| Planejamento | Escopo, requisitos, diagramas, ferramentas e cronograma. |
-| Projeto de testes | Casos vinculados aos requisitos, cenários Gherkin e matriz de rastreabilidade. |
-| Execução e validação | Testes manuais e automatizados, evidências, defeitos e parecer final. |
+| Interface React | http://localhost:8080 |
+| API | http://localhost:3000/api |
+| Saúde | http://localhost:3000/api/saude |
+| Banco exclusivo de testes | mongodb://localhost:27017/medagenda_qa |
 
-Os testes automatizados serão organizados em `tests/` por tipo. A integração contínua está prevista para executar a suíte com GitHub Actions e Docker Compose.
+Use as contas fictícias do guia. O Compose adicional muda somente a configuração do ambiente para usar o banco `medagenda_qa` e o assistente local. A aplicação permanece com o comportamento fornecido.
+
+### Executar API e BDD
+
+No PowerShell:
+
+```powershell
+$env:API_URL = 'http://localhost:3000'
+$env:TEST_MONGO_URL = 'mongodb://localhost:27017/medagenda_qa'
+$env:ALLOW_TEST_FIXTURES = 'medagenda_qa'
+npm run test:api
+npm run test:bdd
+```
+
+No Linux ou macOS:
+
+```sh
+export API_URL=http://localhost:3000
+export TEST_MONGO_URL=mongodb://localhost:27017/medagenda_qa
+export ALLOW_TEST_FIXTURES=medagenda_qa
+npm run test:api
+npm run test:bdd
+```
+
+As fixtures recusam qualquer outro nome de banco e conferem se a API enxerga os registros preparados. Cada caso cria seus próprios usuários, pacientes e consultas e remove esses dados ao terminar. Estados como consulta realizada ou prontuário em atendimento são preparados diretamente no banco, conforme as pré-condições do teste. As ações avaliadas são chamadas pela API real com Supertest.
+
+Os horários são calculados a partir do dia da execução no fuso de Brasília. Os testes de antecedência usam margem de um minuto ou uma hora ao redor da fronteira para reduzir instabilidade de rede.
+
+Execute as suítes sequencialmente. Não rode o seed enquanto uma suíte estiver em execução. Para restaurar os dados entre rodadas, use o comando de seed acima. Para encerrar os serviços, preservando os dados:
+
+```sh
+docker compose -f app/docker-compose.yml -f compose.test.yml down
+```
+
+## Resultados e CI
+
+O workflow **Validação do MedAgenda** sobe os três serviços, restaura o seed, executa API e BDD e publica `reports/` como artefato em cada push e Pull Request.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `reports/api/jest.json` | Resultado e asserções de cada teste de API |
+| `reports/bdd/cucumber.html` e `.json` | Cenários, passos e resultados BDD |
+| `reports/http/*.json` | Requisições e respostas com data, IDs de preparação e credenciais omitidas |
+| `reports/compose.log` | Logs dos serviços |
+| `reports/environment.json` e `commit.txt` | Ambiente e versão executada |
+
+Uma falha de conformidade mantém o teste reprovado e faz o workflow terminar com falha. Os relatórios são publicados mesmo quando um teste reprova. Diferencie defeito da aplicação, erro do teste e problema de infraestrutura antes de classificar o resultado. O status do pipeline não substitui o parecer de validação.
+
+## Organização da equipe
+
+A [divisão proposta e o fluxo de integração](docs/equipe.md) descrevem as pastas, os responsáveis e as pendências. E2E, conteúdo de PDFs, desempenho, acessibilidade, compatibilidade e sessões exploratórias precisam de suas respectivas execuções e evidências antes da entrega final.
+
+Cada branch deve ser revisada por Pull Request. Preserve o histórico e as branches dos integrantes. Resultados só entram no documento final depois de executados e conferidos.
 
 ## Registro de defeitos
 
-Abra uma issue por defeito com requisito, ambiente, perfil, passos de reprodução, resultado esperado, resultado obtido e evidência. Use dados fictícios e remova tokens ou outras credenciais das evidências.
+Use o formulário **Defeito do MedAgenda** nas issues. Informe requisito, caso, ambiente, data, perfil, pré-condições, passos, resultado esperado e obtido, frequência, severidade, prioridade e evidência. Use dados fictícios e remova tokens e credenciais das evidências.
 
 ## Referências
 
-- [Modelo de entrega do MedAgenda](https://unifacisa.instructure.com/courses/17141/files/4636543?wrap=1)
+- [Modelo oficial do MedAgenda](https://unifacisa.instructure.com/courses/17141/files/4636543?wrap=1)
 - [Guia de execução](https://unifacisa.instructure.com/courses/17141/files/4636544?wrap=1)
-- [Instruções de entrega](https://unifacisa.instructure.com/courses/17141/files/4636675?wrap=1)
+- [Instruções das duas entregas](https://unifacisa.instructure.com/courses/17141/files/4636674?wrap=1)
