@@ -94,3 +94,24 @@ test('API-C19 RNF06 - requisições simultâneas não duplicam o agendamento', a
   expect(responses.map(response => response.status).sort()).toEqual([201, 409]);
   expect(await fixture.db.collection('consultas').countDocuments({ medico: fixture.doctor._id, inicio: dateAt() })).toBe(1);
 });
+
+test('API-C20 RF04 - médicos inativos não aparecem na listagem', async () => {
+  const inactive = await fixture.newUser('MEDICO', { ativo: false });
+  const token = await fixture.login(fixture.patientUser);
+  const response = await fixture.call(token, 'get', '/medicos');
+  expect(response.status).toBe(200);
+  const ids = response.body.map(item => item._id);
+  expect(ids).toContain(String(fixture.doctor._id));
+  expect(ids).not.toContain(String(inactive._id));
+});
+
+test('API-C21 RF04 RN07 - horários livres excluem consulta ativa e incluem cancelada', async () => {
+  const busy = await fixture.consultation();
+  const free = await fixture.consultation({ inicio: dateAt(3, 11), status: 'CANCELADA' });
+  const token = await fixture.login(fixture.patientUser);
+  const date = dateAt(3).toISOString().slice(0, 10);
+  const response = await fixture.call(token, 'get', `/medicos/${fixture.doctor._id}/horarios?data=${date}`);
+  expect(response.status).toBe(200);
+  expect(response.body.horarios).not.toContain(busy.inicio.toISOString());
+  expect(response.body.horarios).toContain(free.inicio.toISOString());
+});

@@ -62,6 +62,49 @@ describe.each(profiles)('Matriz 3.1 - %s', profile => {
     expect((await fixture.call(token, 'put', '/perfil', { nome: 'Nome atualizado no teste', telefone: '(83) 99999-9999' })).status).toBe(200);
     expect((await fixture.call(token, 'post', '/chat', { mensagem: 'Como agendar uma consulta?' })).status).toBe(201);
   });
+
+  test('API-M22 matriz 3.1 - perfil consulta a ficha autorizada', async () => {
+    await fixture.consultation();
+    const actors = { ADMIN: fixture.admin, SECRETARIA: fixture.secretary, MEDICO: fixture.doctor, PACIENTE: fixture.patientUser };
+    const token = await fixture.login(actors[profile]);
+    const endpoint = profile === 'PACIENTE' ? '/pacientes/eu' : `/pacientes/${fixture.patient._id}`;
+    const response = await fixture.call(token, 'get', endpoint);
+    expect(response.status).toBe(200);
+    expect(response.body._id).toBe(String(fixture.patient._id));
+  });
+
+  test('API-M23 matriz 3.1 - listagem de consultas respeita o perfil', async () => {
+    const own = await fixture.consultation();
+    const other = await fixture.consultation({ medico: fixture.otherDoctor._id, paciente: fixture.otherPatient._id });
+    const actors = { ADMIN: fixture.admin, SECRETARIA: fixture.secretary, MEDICO: fixture.doctor, PACIENTE: fixture.patientUser };
+    const token = await fixture.login(actors[profile]);
+    const response = await fixture.call(token, 'get', '/consultas');
+    expect(response.status).toBe(200);
+    const ids = response.body.map(item => item._id);
+    expect(ids).toContain(String(own._id));
+    if (profile === 'ADMIN' || profile === 'SECRETARIA') expect(ids).toContain(String(other._id));
+    else expect(ids).not.toContain(String(other._id));
+  });
+
+  test.each(['receita', 'atestado'])('API-M24 RN14 matriz 3.1 - acesso a %s PDF', async document => {
+    const consultation = await fixture.consultation({ status: 'REALIZADA', prontuario: {
+      diagnostico: 'Diagnóstico fictício', prescricao: [{ medicamento: 'Item fictício', posologia: 'Somente teste' }], atestadoDias: 1
+    } });
+    const actors = { ADMIN: fixture.admin, SECRETARIA: fixture.secretary, MEDICO: fixture.doctor, PACIENTE: fixture.patientUser };
+    const token = await fixture.login(actors[profile]);
+    const response = await fixture.call(token, 'get', `/consultas/${consultation._id}/${document}.pdf`);
+    expect(response.status).toBe(profile === 'SECRETARIA' ? 403 : 200);
+    if (profile !== 'SECRETARIA') expect(response.type).toBe('application/pdf');
+  });
+});
+
+test.each(['ADMIN', 'MEDICO', 'PACIENTE'])('API-M25 matriz 3.1 - %s lê prontuário autorizado', async profile => {
+  const consultation = await fixture.consultation({ status: 'REALIZADA', prontuario: { diagnostico: 'Diagnóstico fictício autorizado' } });
+  const actors = { ADMIN: fixture.admin, MEDICO: fixture.doctor, PACIENTE: fixture.patientUser };
+  const token = await fixture.login(actors[profile]);
+  const response = await fixture.call(token, 'get', `/consultas/${consultation._id}`);
+  expect(response.status).toBe(200);
+  expect(response.body.prontuario.diagnostico).toBe('Diagnóstico fictício autorizado');
 });
 
 test('API-M19 RNF02 - recepção não lê o prontuário no detalhe da consulta', async () => {

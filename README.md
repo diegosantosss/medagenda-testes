@@ -77,6 +77,8 @@ O workflow **Validação do MedAgenda** sobe os três serviços, restaura o seed
 
 Uma falha de conformidade mantém o teste reprovado e faz o workflow terminar com falha. Os relatórios são publicados mesmo quando um teste reprova. Diferencie defeito da aplicação, erro do teste e problema de infraestrutura antes de classificar o resultado. O status do pipeline não substitui o parecer de validação.
 
+Os [resultados conferidos de API e BDD](docs/validacao-api-bdd.md) registram duas execuções, os limites da rodada e as issues dos defeitos confirmados.
+
 ## Organização da equipe
 
 A [divisão proposta e o fluxo de integração](docs/equipe.md) descrevem as pastas, os responsáveis e as pendências. E2E, conteúdo de PDFs, desempenho, acessibilidade, compatibilidade e sessões exploratórias precisam de suas respectivas execuções e evidências antes da entrega final.
