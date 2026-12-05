@@ -29,7 +29,7 @@ docker compose -f app/docker-compose.yml -f compose.test.yml exec -T api npm run
 | Saúde | http://localhost:3000/api/saude |
 | Banco exclusivo de testes | mongodb://localhost:27017/medagenda_qa |
 
-Use as contas fictícias do guia. O Compose adicional muda somente a configuração do ambiente para usar o banco `medagenda_qa` e o assistente local. A aplicação permanece com o comportamento fornecido.
+Use as contas fictícias do guia. O Compose adicional usa o banco `medagenda_qa`, o assistente local e a carga de dados explícita. O seed automático fica desativado para que a restauração ocorra uma única vez, pelo comando acima. A aplicação permanece com o comportamento fornecido.
 
 ### Executar API e BDD
 

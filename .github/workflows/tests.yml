@@ -54,6 +54,7 @@ jobs:
           docker compose -f app/docker-compose.yml -f compose.test.yml ps -a > reports/services.txt 2>&1
           git rev-parse HEAD > reports/commit.txt
           cp package-lock.json reports/package-lock.json
+          node scripts/summarize.cjs
       - name: Publicar evidências
         if: always()
         uses: actions/upload-artifact@v4
