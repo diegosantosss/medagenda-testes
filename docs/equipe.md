@@ -30,6 +30,8 @@ As tarefas estão registradas para acompanhamento.
 6. Depois das quatro partes integradas, executar a validação conjunta na `develop` e conferir relatórios, rastreabilidade, evidências e defeitos conhecidos.
 7. Abrir um Pull Request final de `develop` para `main`, com os resultados consolidados. A equipe revisa essa versão antes da integração final.
 
+Use o prefixo `MERGE:` no título dos commits de integração. Exemplo: `MERGE: integra os testes E2E e a validação de PDFs na develop`. Na integração final, descreva o conjunto entregue na `main`. Preserve os commits individuais e as branches.
+
 `develop` reúne as entregas durante o trabalho. `main` recebe a versão consolidada para a entrega. Cada Pull Request registra a contribuição e sua revisão. Falhas da aplicação fornecida precisam estar reproduzidas e documentadas; falhas na infraestrutura ou nos próprios testes precisam ser resolvidas antes da integração.
 
 As suítes usam um ambiente local por pessoa. Executar o seed apenas entre rodadas, com todas as suítes paradas. Os testes de API e BDD devem rodar em sequência porque usam dados no mesmo banco e os relatórios podem abranger consultas de outros cenários.
