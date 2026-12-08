@@ -24,7 +24,7 @@ A pasta da aplicação indicada no guia é [medagenda/](medagenda/). Abra essa p
 
 `medagenda-testes` é o nome do repositório da equipe e da pasta criada pelo clone padrão. A pasta `medagenda` está dentro dele. No VS Code, expanda `medagenda` para visualizar os arquivos apresentados no guia.
 
-Na raiz, `docker-compose.yml` contém apenas os ajustes do ambiente de testes. Ele é usado junto com `medagenda/docker-compose.yml` pelos comandos abaixo. Para executar somente a aplicação conforme o guia, use o Compose original dentro de `medagenda`.
+Na raiz, `docker-compose.test.yml` contém apenas os ajustes do ambiente de testes. Ele é usado junto com `medagenda/docker-compose.yml` pelos comandos abaixo. Para executar somente a aplicação conforme o guia, use o Compose original dentro de `medagenda`.
 
 ## Executar a aplicação conforme o guia
 
@@ -43,9 +43,9 @@ Pré-requisitos: Node.js 20 ou superior e Docker com Compose em execução. Exec
 
 ```sh
 npm install
-docker compose -f medagenda/docker-compose.yml -f docker-compose.yml up -d --build
+docker compose -f medagenda/docker-compose.yml -f docker-compose.test.yml up -d --build
 npm run wait:api
-docker compose -f medagenda/docker-compose.yml -f docker-compose.yml exec -T api npm run seed
+docker compose -f medagenda/docker-compose.yml -f docker-compose.test.yml exec -T api npm run seed
 ```
 
 | Serviço | Endereço |
@@ -55,7 +55,7 @@ docker compose -f medagenda/docker-compose.yml -f docker-compose.yml exec -T api
 | Saúde | http://localhost:3000/api/saude |
 | Banco exclusivo de testes | mongodb://localhost:27017/medagenda_qa |
 
-Use as contas fictícias do guia. O arquivo adicional `docker-compose.yml` complementa o Compose original, sem substituí-lo. O ambiente de testes usa o banco `medagenda_qa`, o assistente local e a carga de dados explícita. O seed automático fica desativado para que a restauração ocorra uma única vez, pelo comando acima. A aplicação permanece com o comportamento fornecido.
+Use as contas fictícias do guia. O arquivo adicional `docker-compose.test.yml` complementa o Compose original, sem substituí-lo. O ambiente de testes usa o banco `medagenda_qa`, o assistente local e a carga de dados explícita. O seed automático fica desativado para que a restauração ocorra uma única vez, pelo comando acima. A aplicação permanece com o comportamento fornecido.
 
 ### Executar API e BDD
 
@@ -86,7 +86,7 @@ Os horários são calculados a partir do dia da execução no fuso de Brasília.
 Execute as suítes sequencialmente. Não rode o seed enquanto uma suíte estiver em execução. Para restaurar os dados entre rodadas, use o comando de seed acima. Para encerrar os serviços, preservando os dados:
 
 ```sh
-docker compose -f medagenda/docker-compose.yml -f docker-compose.yml down
+docker compose -f medagenda/docker-compose.yml -f docker-compose.test.yml down
 ```
 
 ## Resultados e CI
