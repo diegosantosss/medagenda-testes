@@ -5,7 +5,7 @@ const manifest = require('../docs/source-sha256.json');
 
 let errors = 0;
 for (const [name, expected] of Object.entries(manifest.files)) {
-  const file = path.join(__dirname, '..', 'app', name);
+  const file = path.join(__dirname, '..', 'medagenda', name);
   const actual = fs.existsSync(file) && crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   if (actual !== expected) {
     console.error(`Arquivo original alterado ou ausente: ${name}`);

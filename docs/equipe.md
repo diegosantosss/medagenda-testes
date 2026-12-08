@@ -1,6 +1,6 @@
 # Organização da Fase 2
 
-A aplicação do professor está em `app/`. O manifesto `source-sha256.json` permite verificar que os arquivos foram preservados. Os testes ficam fora da aplicação.
+A aplicação do professor está em `medagenda/`. O manifesto `source-sha256.json` permite verificar que os arquivos foram preservados. Os testes ficam fora da aplicação.
 
 ## Divisão proposta
 
