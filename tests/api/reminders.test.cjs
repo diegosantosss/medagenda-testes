@@ -13,7 +13,7 @@ test('API-N04 RF12 RN15 - lembrete é enviado uma vez e só para consultas ativa
     '}).then(() => mongoose.disconnect()).catch(error => { console.error(error); process.exit(1); });'
   ].join('\n');
   const log = execFileSync('docker', [
-    'compose', '-f', 'medagenda/docker-compose.yml', '-f', 'docker-compose.test.yml',
+    'compose', '-f', 'medagenda/docker-compose.yml', '-f', 'docker-compose.yml',
     'exec', '-T', 'api', 'node', '-e', command
   ], { encoding: 'utf8', timeout: 20000 });
   fixture.traffic.push({ at: new Date().toISOString(), method: 'service',
