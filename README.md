@@ -11,6 +11,21 @@ Trabalho de Teste de Software da Unifacisa, semestre 2026.2. O grupo valida a ap
 
 O código fornecido está em `medagenda/`. Os testes e a configuração do ambiente de QA ficam fora dessa pasta. `npm run verify:source` compara os arquivos originais com o manifesto SHA-256.
 
+## Estrutura e localização dos arquivos
+
+A pasta da aplicação indicada no guia é [medagenda/](medagenda/). Abra essa pasta para encontrar a estrutura original:
+
+| Caminho no repositório | Conteúdo do pacote do professor |
+| --- | --- |
+| [medagenda/docker-compose.yml](medagenda/docker-compose.yml) | Configuração original para subir o sistema |
+| [medagenda/README.md](medagenda/README.md) | README original |
+| [medagenda/api/](medagenda/api/) | API Node.js e Express |
+| [medagenda/web/](medagenda/web/) | Interface React |
+
+`medagenda-testes` é o nome do repositório da equipe e da pasta criada pelo clone padrão. A pasta `medagenda` está dentro dele. No VS Code, expanda `medagenda` para visualizar os arquivos apresentados no guia.
+
+Na raiz, `docker-compose.test.yml` contém apenas os ajustes do ambiente de testes. Ele é usado junto com `medagenda/docker-compose.yml` pelos comandos abaixo. Para executar somente a aplicação conforme o guia, use o Compose original dentro de `medagenda`.
+
 ## Executar a aplicação conforme o guia
 
 A pasta `medagenda/` contém o projeto original, incluindo `docker-compose.yml`, `api/`, `web/` e o README fornecido. Para executar somente a aplicação, a partir da raiz:
@@ -94,7 +109,7 @@ Os [resultados conferidos de API e BDD](docs/validacao-api-bdd.md) registram dua
 
 A [divisão proposta e o fluxo de integração](docs/equipe.md) descrevem as pastas, os responsáveis e as pendências. E2E, conteúdo de PDFs, desempenho, acessibilidade, compatibilidade e sessões exploratórias precisam de suas respectivas execuções e evidências antes da entrega final.
 
-Cada integrante cria sua branch a partir da `develop` atualizada e abre Pull Request para `develop`. A base compartilhada entra primeiro nessa branch. Depois que as quatro partes estiverem integradas e validadas em conjunto, um Pull Request final leva `develop` para `main`. Preserve o histórico e as branches dos integrantes. Resultados só entram no documento final depois de executados e conferidos.
+Cada integrante cria sua branch a partir da `develop` atualizada e abre Pull Request para `develop`. A base compartilhada entra primeiro nessa branch. Depois que as quatro partes estiverem integradas e validadas em conjunto, um Pull Request final leva `develop` para `main`. Use o prefixo `MERGE:` no título dos commits de integração, incluindo a integração final em `main`, com uma descrição concreta do conteúdo. Preserve o histórico e as branches dos integrantes. Resultados só entram no documento final depois de executados e conferidos.
 
 ## Registro de defeitos
 
