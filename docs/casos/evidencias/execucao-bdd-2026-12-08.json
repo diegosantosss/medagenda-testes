@@ -1,0 +1,328 @@
+[
+  {
+    "description": "  Regra RN08",
+    "elements": [
+      {
+        "description": "",
+        "id": "antecedência-no-portal-do-paciente;bdd-01-antecedência-mínima-para-agendar",
+        "keyword": "Esquema do Cenário",
+        "line": 12,
+        "name": "BDD-01 antecedência mínima para agendar",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 336271700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 6,
+            "name": "um paciente fictício sem consultas futuras",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 23536999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 7,
+            "name": "ele solicita uma consulta com 119 minutos de antecedência",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 79791400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 8,
+            "name": "a API responde com o código 422",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:25"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 1963799,
+              "error_message": "AssertionError [ERR_ASSERTION]: {\"_id\":\"6b1882404362fed3de6b7cbf\",\"paciente\":{\"_id\":\"6b188240ae1f6e498362079f\",\"nome\":\"Paciente fictício 3d6375fc-252a-4d82-96af-4f15a720efe1\",\"cpf\":\"54890100458\",\"dataNascimento\":\"1995-01-01T12:00:00.000Z\",\"telefone\":\"(83) 99999-9999\",\"convenio\":\"Particular\",\"alergias\":\"\"},\"medico\":{\"_id\":\"6b188240ae1f6e49836207a3\",\"nome\":\"Usuário fictício MEDICO\",\"crm\":\"CRM/PB 12345\",\"especialidade\":\"Clínica Geral\"},\"inicio\":\"2026-12-09T00:17:40.821Z\",\"fim\":\"2026-12-09T00:47:40.821Z\",\"tipo\":\"PRIMEIRA\",\"status\":\"AGENDADA\",\"motivo\":\"\",\"valor\":200,\"convenio\":\"Particular\",\"criadaPor\":\"6b188240ae1f6e49836207a5\",\"motivoCancelamento\":\"\",\"prontuario\":null,\"lembreteEnviado\":false,\"createdAt\":\"2026-12-08T22:18:40.871Z\",\"updatedAt\":\"2026-12-08T22:18:40.871Z\",\"__v\":0}\n\n201 !== 422\n\n    + expected - actual\n\n    -201\n    +422\n\n    at World.<anonymous> (C:\\Users\\Samsung\\Documents\\medagenda-testes\\tests\\bdd\\steps\\medagenda.cjs:26:10)"
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 37260299
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "antecedência-no-portal-do-paciente;bdd-01-antecedência-mínima-para-agendar",
+        "keyword": "Esquema do Cenário",
+        "line": 13,
+        "name": "BDD-01 antecedência mínima para agendar",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 206305999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 6,
+            "name": "um paciente fictício sem consultas futuras",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 27852500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 7,
+            "name": "ele solicita uma consulta com 121 minutos de antecedência",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 69527200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 8,
+            "name": "a API responde com o código 201",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 220799
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 35668899
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "antecedência-no-portal-do-paciente",
+    "line": 2,
+    "keyword": "Funcionalidade",
+    "name": "Antecedência no portal do paciente",
+    "tags": [],
+    "uri": "tests\\bdd\\features\\agendamento.feature"
+  },
+  {
+    "description": "  Regra RN12",
+    "elements": [
+      {
+        "description": "",
+        "id": "cancelamento-pelo-paciente;bdd-02-cancelamento-dentro-das-últimas-24-horas",
+        "keyword": "Cenário",
+        "line": 5,
+        "name": "BDD-02 cancelamento dentro das últimas 24 horas",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 265400400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 6,
+            "name": "uma consulta fictícia que começa em 23 horas",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:29"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 40858699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 7,
+            "name": "o paciente solicita seu cancelamento",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 62333899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 8,
+            "name": "a API responde com o código 422",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:25"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 1058199,
+              "error_message": "AssertionError [ERR_ASSERTION]: {\"motivo\":\"\",\"motivoCancelamento\":\"Imprevisto fictício\",\"prontuario\":null,\"_id\":\"6b188241ae1f6e49836207b7\",\"paciente\":{\"_id\":\"6b188241ae1f6e49836207af\",\"nome\":\"Paciente fictício 94eddfee-5abb-4add-980b-a6b391cc838c\",\"cpf\":\"63541601396\",\"dataNascimento\":\"1995-01-01T12:00:00.000Z\",\"telefone\":\"(83) 99999-9999\",\"convenio\":\"Particular\",\"alergias\":\"\"},\"medico\":{\"_id\":\"6b188241ae1f6e49836207b3\",\"nome\":\"Usuário fictício MEDICO\",\"crm\":\"CRM/PB 12345\",\"especialidade\":\"Clínica Geral\"},\"inicio\":\"2026-12-09T21:18:41.569Z\",\"fim\":\"2026-12-09T21:48:41.569Z\",\"status\":\"CANCELADA\",\"tipo\":\"PRIMEIRA\",\"valor\":200,\"convenio\":\"Particular\",\"criadaPor\":\"6b188241ae1f6e49836207b2\",\"lembreteEnviado\":true,\"canceladaPor\":\"6b188241ae1f6e49836207b5\",\"updatedAt\":\"2026-12-08T22:18:41.633Z\"}\n\n200 !== 422\n\n    + expected - actual\n\n    -200\n    +422\n\n    at World.<anonymous> (C:\\Users\\Samsung\\Documents\\medagenda-testes\\tests\\bdd\\steps\\medagenda.cjs:26:10)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 9,
+            "name": "a consulta permanece agendada",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:38"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 29168599
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "cancelamento-pelo-paciente",
+    "line": 2,
+    "keyword": "Funcionalidade",
+    "name": "Cancelamento pelo paciente",
+    "tags": [],
+    "uri": "tests\\bdd\\features\\cancelamento.feature"
+  },
+  {
+    "description": "  Regra RN13",
+    "elements": [
+      {
+        "description": "",
+        "id": "proteção-do-prontuário;bdd-03-registro-por-outro-médico",
+        "keyword": "Cenário",
+        "line": 5,
+        "name": "BDD-03 registro por outro médico",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 199152699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 6,
+            "name": "uma consulta fictícia em atendimento com o primeiro médico",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3768000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Quando ",
+            "line": 7,
+            "name": "outro médico tenta registrar seu prontuário",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 50670200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Então ",
+            "line": 8,
+            "name": "a API responde com o código 403",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:25"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 426899,
+              "error_message": "AssertionError [ERR_ASSERTION]: {\"motivo\":\"\",\"motivoCancelamento\":\"\",\"prontuario\":{\"queixa\":\"\",\"anamnese\":\"\",\"diagnostico\":\"Registro fictício indevido\",\"conduta\":\"\",\"prescricao\":[],\"atestadoDias\":0,\"registradoPor\":\"6b188241ae1f6e49836207bd\",\"registradoEm\":\"2026-12-08T22:18:41.957Z\"},\"_id\":\"6b188241ae1f6e49836207c0\",\"paciente\":{\"_id\":\"6b188241ae1f6e49836207b8\",\"nome\":\"Paciente fictício e434e2dd-b3c0-4e4c-b782-b6a16791519b\",\"cpf\":\"29868409497\",\"dataNascimento\":\"1995-01-01T12:00:00.000Z\",\"telefone\":\"(83) 99999-9999\",\"convenio\":\"Particular\",\"alergias\":\"\"},\"medico\":{\"_id\":\"6b188241ae1f6e49836207bc\",\"nome\":\"Usuário fictício MEDICO\",\"crm\":\"CRM/PB 12345\",\"especialidade\":\"Clínica Geral\"},\"inicio\":\"2026-12-11T13:00:00.000Z\",\"fim\":\"2026-12-11T13:30:00.000Z\",\"status\":\"EM_ATENDIMENTO\",\"tipo\":\"PRIMEIRA\",\"valor\":200,\"convenio\":\"Particular\",\"criadaPor\":\"6b188241ae1f6e49836207bb\",\"lembreteEnviado\":true,\"updatedAt\":\"2026-12-08T22:18:41.960Z\"}\n\n200 !== 403\n\n    + expected - actual\n\n    -200\n    +403\n\n    at World.<anonymous> (C:\\Users\\Samsung\\Documents\\medagenda-testes\\tests\\bdd\\steps\\medagenda.cjs:26:10)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "E ",
+            "line": 9,
+            "name": "o prontuário permanece sem alteração",
+            "match": {
+              "location": "tests\\bdd\\steps\\medagenda.cjs:54"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 29785100
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "proteção-do-prontuário",
+    "line": 2,
+    "keyword": "Funcionalidade",
+    "name": "Proteção do prontuário",
+    "tags": [],
+    "uri": "tests\\bdd\\features\\prontuario.feature"
+  }
+]

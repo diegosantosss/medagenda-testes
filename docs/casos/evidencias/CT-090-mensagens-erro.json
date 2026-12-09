@@ -1,0 +1,9 @@
+{
+  "erro": "Dados inválidos",
+  "detalhes": [
+    "nome: de 3 a 120 caracteres",
+    "cpf: CPF inválido",
+    "dataNascimento: data inválida",
+    "telefone: formato (83) 99999-9999"
+  ]
+}
