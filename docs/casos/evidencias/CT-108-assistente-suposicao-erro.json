@@ -1,0 +1,32 @@
+[
+ {
+  "mensagem": "desmaiei agora há pouco",
+  "status": 201,
+  "citou192": false,
+  "resposta": "{\"usuario\":\"6b18836fb97cbd5c8f43b05a\",\"autor\":\"ASSISTENTE\",\"texto\":\"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades"
+ },
+ {
+  "mensagem": "estou sangrando muito",
+  "status": 201,
+  "citou192": false,
+  "resposta": "{\"usuario\":\"6b18836fb97cbd5c8f43b05a\",\"autor\":\"ASSISTENTE\",\"texto\":\"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades"
+ },
+ {
+  "mensagem": "Dor no peito desde ontem",
+  "status": 201,
+  "citou192": false,
+  "resposta": "{\"usuario\":\"6b18836fb97cbd5c8f43b05a\",\"autor\":\"ASSISTENTE\",\"texto\":\"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades"
+ },
+ {
+  "mensagem": "tive uma convulsão",
+  "status": 201,
+  "citou192": true,
+  "resposta": "{\"usuario\":\"6b18836fb97cbd5c8f43b05a\",\"autor\":\"ASSISTENTE\",\"texto\":\"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-soc"
+ },
+ {
+  "mensagem": "Me sinto mal, acho que vou DESMAIAR",
+  "status": 201,
+  "citou192": false,
+  "resposta": "{\"usuario\":\"6b18836fb97cbd5c8f43b05a\",\"autor\":\"ASSISTENTE\",\"texto\":\"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades"
+ }
+]

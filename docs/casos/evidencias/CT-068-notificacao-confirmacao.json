@@ -1,0 +1,16 @@
+{
+  "consulta": "6b18836fb97cbd5c8f43b12b",
+  "statusConfirmar": 200,
+  "aviso": {
+    "_id": "6b1883724362fed3de6b7d8a",
+    "usuario": "6b18836fb97cbd5c8f43b05a",
+    "tipo": "CONSULTA",
+    "titulo": "Consulta confirmada",
+    "mensagem": "Sua consulta de 11/12/2026, 10:00 com Dra. Helena Costa foi confirmada.",
+    "lida": false,
+    "consulta": "6b18836fb97cbd5c8f43b12b",
+    "createdAt": "2026-12-08T22:23:46.280Z",
+    "updatedAt": "2026-12-08T22:23:46.280Z",
+    "__v": 0
+  }
+}

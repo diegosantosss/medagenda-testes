@@ -1,0 +1,41 @@
+{
+  "executadoEm": "08/12/2026 19:23",
+  "api": "http://localhost:3000",
+  "resultados": [
+    {
+      "ct": "CT-065",
+      "situacao": "Passou",
+      "detalhe": "receita da consulta 6b18836fb97cbd5c8f43b074: cabeçalho, paciente (Ana Beatriz Souza), médico e CRM (CRM/PB 10234) presentes"
+    },
+    {
+      "ct": "CT-066",
+      "situacao": "Passou",
+      "detalhe": "atestado da consulta 6b18836fb97cbd5c8f43b07c: cabeçalho, paciente e CRM presentes"
+    },
+    {
+      "ct": "CT-077",
+      "situacao": "Falhou",
+      "detalhe": "1ª consulta do período: esperado \"01/12/2026 08:40\" (Brasília); no PDF: \"01/12 11:40  Carlos Eduardo Lima                Dr. Ricardo Alves   Pr\""
+    },
+    {
+      "ct": "CT-076",
+      "situacao": "Passou",
+      "detalhe": "tela: receita R$ 4.000,00, 17 atendimentos; PDF com os mesmos números"
+    },
+    {
+      "ct": "CT-068",
+      "situacao": "Passou",
+      "detalhe": "confirmação retornou 200; notificações da Ana 14 → 15; aviso: \"Sua consulta de 11/12/2026, 10:00 com Dra. Helena Costa foi confirmada.\""
+    },
+    {
+      "ct": "CT-088",
+      "situacao": "Passou",
+      "detalhe": "10 contas listadas; campos de senha na resposta: nenhum"
+    },
+    {
+      "ct": "CT-090",
+      "situacao": "Passou",
+      "detalhe": "status 400; mensagens: [\"nome: de 3 a 120 caracteres\",\"cpf: CPF inválido\",\"dataNascimento: data inválida\",\"telefone: formato (83) 99999-9999\"]"
+    }
+  ]
+}

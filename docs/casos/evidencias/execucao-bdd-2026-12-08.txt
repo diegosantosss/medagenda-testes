@@ -1,0 +1,65 @@
+
+> medagenda-testes@1.0.0 test:bdd
+> cucumber-js --config cucumber.cjs
+
+This Node.js version (v26.14.0) has not been tested with this version of Cucumber; it should work normally, but please raise an issue if you see anything unexpected.
+...F.........F-....F-.
+
+Failures:
+
+1) Scenario: BDD-01 antecedência mínima para agendar # tests\bdd\features\agendamento.feature:12
+   √ Before # tests\bdd\steps\medagenda.cjs:7
+   √ Dado um paciente fictício sem consultas futuras # tests\bdd\steps\medagenda.cjs:15
+   √ Quando ele solicita uma consulta com 119 minutos de antecedência # tests\bdd\steps\medagenda.cjs:19
+   × Então a API responde com o código 422 # tests\bdd\steps\medagenda.cjs:25
+       AssertionError [ERR_ASSERTION]: {"_id":"6b1882404362fed3de6b7cbf","paciente":{"_id":"6b188240ae1f6e498362079f","nome":"Paciente fictício 3d6375fc-252a-4d82-96af-4f15a720efe1","cpf":"54890100458","dataNascimento":"1995-01-01T12:00:00.000Z","telefone":"(83) 99999-9999","convenio":"Particular","alergias":""},"medico":{"_id":"6b188240ae1f6e49836207a3","nome":"Usuário fictício MEDICO","crm":"CRM/PB 12345","especialidade":"Clínica Geral"},"inicio":"2026-12-09T00:17:40.821Z","fim":"2026-12-09T00:47:40.821Z","tipo":"PRIMEIRA","status":"AGENDADA","motivo":"","valor":200,"convenio":"Particular","criadaPor":"6b188240ae1f6e49836207a5","motivoCancelamento":"","prontuario":null,"lembreteEnviado":false,"createdAt":"2026-12-08T22:18:40.871Z","updatedAt":"2026-12-08T22:18:40.871Z","__v":0}
+
+       201 !== 422
+
+           + expected - actual
+
+           -201
+           +422
+
+           at World.<anonymous> (C:\Users\Samsung\Documents\medagenda-testes\tests\bdd\steps\medagenda.cjs:26:10)
+   √ After # tests\bdd\steps\medagenda.cjs:11
+
+2) Scenario: BDD-02 cancelamento dentro das últimas 24 horas # tests\bdd\features\cancelamento.feature:5
+   √ Before # tests\bdd\steps\medagenda.cjs:7
+   √ Dado uma consulta fictícia que começa em 23 horas # tests\bdd\steps\medagenda.cjs:29
+   √ Quando o paciente solicita seu cancelamento # tests\bdd\steps\medagenda.cjs:34
+   × Então a API responde com o código 422 # tests\bdd\steps\medagenda.cjs:25
+       AssertionError [ERR_ASSERTION]: {"motivo":"","motivoCancelamento":"Imprevisto fictício","prontuario":null,"_id":"6b188241ae1f6e49836207b7","paciente":{"_id":"6b188241ae1f6e49836207af","nome":"Paciente fictício 94eddfee-5abb-4add-980b-a6b391cc838c","cpf":"63541601396","dataNascimento":"1995-01-01T12:00:00.000Z","telefone":"(83) 99999-9999","convenio":"Particular","alergias":""},"medico":{"_id":"6b188241ae1f6e49836207b3","nome":"Usuário fictício MEDICO","crm":"CRM/PB 12345","especialidade":"Clínica Geral"},"inicio":"2026-12-09T21:18:41.569Z","fim":"2026-12-09T21:48:41.569Z","status":"CANCELADA","tipo":"PRIMEIRA","valor":200,"convenio":"Particular","criadaPor":"6b188241ae1f6e49836207b2","lembreteEnviado":true,"canceladaPor":"6b188241ae1f6e49836207b5","updatedAt":"2026-12-08T22:18:41.633Z"}
+
+       200 !== 422
+
+           + expected - actual
+
+           -200
+           +422
+
+           at World.<anonymous> (C:\Users\Samsung\Documents\medagenda-testes\tests\bdd\steps\medagenda.cjs:26:10)
+   - E a consulta permanece agendada # tests\bdd\steps\medagenda.cjs:38
+   √ After # tests\bdd\steps\medagenda.cjs:11
+
+3) Scenario: BDD-03 registro por outro médico # tests\bdd\features\prontuario.feature:5
+   √ Before # tests\bdd\steps\medagenda.cjs:7
+   √ Dado uma consulta fictícia em atendimento com o primeiro médico # tests\bdd\steps\medagenda.cjs:43
+   √ Quando outro médico tenta registrar seu prontuário # tests\bdd\steps\medagenda.cjs:47
+   × Então a API responde com o código 403 # tests\bdd\steps\medagenda.cjs:25
+       AssertionError [ERR_ASSERTION]: {"motivo":"","motivoCancelamento":"","prontuario":{"queixa":"","anamnese":"","diagnostico":"Registro fictício indevido","conduta":"","prescricao":[],"atestadoDias":0,"registradoPor":"6b188241ae1f6e49836207bd","registradoEm":"2026-12-08T22:18:41.957Z"},"_id":"6b188241ae1f6e49836207c0","paciente":{"_id":"6b188241ae1f6e49836207b8","nome":"Paciente fictício e434e2dd-b3c0-4e4c-b782-b6a16791519b","cpf":"29868409497","dataNascimento":"1995-01-01T12:00:00.000Z","telefone":"(83) 99999-9999","convenio":"Particular","alergias":""},"medico":{"_id":"6b188241ae1f6e49836207bc","nome":"Usuário fictício MEDICO","crm":"CRM/PB 12345","especialidade":"Clínica Geral"},"inicio":"2026-12-11T13:00:00.000Z","fim":"2026-12-11T13:30:00.000Z","status":"EM_ATENDIMENTO","tipo":"PRIMEIRA","valor":200,"convenio":"Particular","criadaPor":"6b188241ae1f6e49836207bb","lembreteEnviado":true,"updatedAt":"2026-12-08T22:18:41.960Z"}
+
+       200 !== 403
+
+           + expected - actual
+
+           -200
+           +403
+
+           at World.<anonymous> (C:\Users\Samsung\Documents\medagenda-testes\tests\bdd\steps\medagenda.cjs:26:10)
+   - E o prontuário permanece sem alteração # tests\bdd\steps\medagenda.cjs:54
+   √ After # tests\bdd\steps\medagenda.cjs:11
+
+4 scenarios (3 failed, 1 passed)
+14 steps (3 failed, 2 skipped, 9 passed)
+0m01.575s (executing steps: 0m01.501s)

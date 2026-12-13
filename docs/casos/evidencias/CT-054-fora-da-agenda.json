@@ -1,0 +1,23 @@
+{
+ "executadoEm": "08/12/2026, 19:25:18",
+ "agendaRicardo": [
+  {
+   "diaSemana": 2,
+   "inicio": "08:00",
+   "fim": "17:00"
+  },
+  {
+   "diaSemana": 4,
+   "inicio": "08:00",
+   "fim": "17:00"
+  }
+ ],
+ "paciente": "Roberto Farias",
+ "entrada": "segunda 14/12/2026 09:00",
+ "status": 422,
+ "resposta": {
+  "erro": "Horário fora da agenda do médico"
+ },
+ "consultasDoMedicoAntes": 38,
+ "depois": 38
+}

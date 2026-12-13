@@ -1,0 +1,43 @@
+{
+  "periodo": {
+    "inicio": "2026-12-01",
+    "fim": "2026-12-08"
+  },
+  "receita": 4000,
+  "atendimentos": 17,
+  "ticketMedio": 235.2941176470588,
+  "porMedico": [
+    {
+      "medico": "Dra. Helena Costa",
+      "atendimentos": 9,
+      "receita": 1800
+    },
+    {
+      "medico": "Dra. Marina Duarte",
+      "atendimentos": 6,
+      "receita": 1500
+    },
+    {
+      "medico": "Dr. Ricardo Alves",
+      "atendimentos": 2,
+      "receita": 700
+    }
+  ],
+  "porConvenio": [
+    {
+      "convenio": "Bem Estar Saúde",
+      "atendimentos": 6,
+      "receita": 1500
+    },
+    {
+      "convenio": "Plano Saúde Vida",
+      "atendimentos": 6,
+      "receita": 1350
+    },
+    {
+      "convenio": "Particular",
+      "atendimentos": 5,
+      "receita": 1150
+    }
+  ]
+}

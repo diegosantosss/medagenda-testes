@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="980" height="440" fill="#ffffff"/>
+
+  <!-- estado inicial -->
+  <circle cx="40" cy="110" r="10" fill="#333"/>
+  <line x1="50" y1="110" x2="88" y2="110" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="44" y="90" font-size="11" fill="#333">agendar</text>
+
+  <!-- Agendada -->
+  <rect x="90" y="85" width="160" height="50" rx="12" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.6"/>
+  <text x="170" y="115" font-size="15" text-anchor="middle" fill="#1a365d">Agendada</text>
+
+  <!-- Confirmada -->
+  <rect x="350" y="85" width="160" height="50" rx="12" fill="#e8f1fb" stroke="#2b6cb0" stroke-width="1.6"/>
+  <text x="430" y="115" font-size="15" text-anchor="middle" fill="#1a365d">Confirmada</text>
+
+  <!-- Em atendimento -->
+  <rect x="610" y="85" width="160" height="50" rx="12" fill="#fdf3e1" stroke="#b7791f" stroke-width="1.6"/>
+  <text x="690" y="115" font-size="15" text-anchor="middle" fill="#744210">Em atendimento</text>
+
+  <!-- Realizada (final) -->
+  <rect x="820" y="85" width="140" height="50" rx="12" fill="#e6f4ea" stroke="#2f855a" stroke-width="1.6"/>
+  <rect x="824" y="89" width="132" height="42" rx="9" fill="none" stroke="#2f855a" stroke-width="1"/>
+  <text x="890" y="115" font-size="15" text-anchor="middle" fill="#22543d">Realizada</text>
+
+  <!-- Cancelada (final) -->
+  <rect x="90" y="300" width="160" height="50" rx="12" fill="#fde8e8" stroke="#c53030" stroke-width="1.6"/>
+  <rect x="94" y="304" width="152" height="42" rx="9" fill="none" stroke="#c53030" stroke-width="1"/>
+  <text x="170" y="330" font-size="15" text-anchor="middle" fill="#742a2a">Cancelada</text>
+
+  <!-- Faltou (final) -->
+  <rect x="350" y="300" width="160" height="50" rx="12" fill="#fde8e8" stroke="#c53030" stroke-width="1.6"/>
+  <rect x="354" y="304" width="152" height="42" rx="9" fill="none" stroke="#c53030" stroke-width="1"/>
+  <text x="430" y="330" font-size="15" text-anchor="middle" fill="#742a2a">Faltou</text>
+
+  <!-- transições principais -->
+  <line x1="250" y1="110" x2="348" y2="110" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="299" y="100" font-size="11" text-anchor="middle" fill="#333">confirmar</text>
+  <text x="299" y="128" font-size="10" text-anchor="middle" fill="#555">(recepção/admin)</text>
+
+  <line x1="510" y1="110" x2="608" y2="110" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="559" y="100" font-size="11" text-anchor="middle" fill="#333">iniciar</text>
+  <text x="559" y="128" font-size="10" text-anchor="middle" fill="#555">[médico da consulta,</text>
+  <text x="559" y="140" font-size="10" text-anchor="middle" fill="#555">só no dia]</text>
+
+  <line x1="770" y1="110" x2="818" y2="110" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="794" y="58" font-size="11" text-anchor="middle" fill="#333">finalizar</text>
+  <text x="794" y="71" font-size="10" text-anchor="middle" fill="#555">[com diagnóstico]</text>
+
+  <!-- registrar prontuário (laço) -->
+  <path d="M660,85 C650,45 730,45 720,85" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#seta)"/>
+  <text x="690" y="40" font-size="10" text-anchor="middle" fill="#555">registrar prontuário</text>
+
+  <!-- cancelar / falta -->
+  <line x1="150" y1="135" x2="150" y2="298" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="142" y="220" font-size="11" text-anchor="end" fill="#333">cancelar</text>
+  <text x="142" y="233" font-size="10" text-anchor="end" fill="#555">+ motivo</text>
+
+  <line x1="450" y1="135" x2="450" y2="298" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="458" y="220" font-size="11" fill="#333">registrar falta</text>
+  <text x="458" y="233" font-size="10" fill="#555">[depois do horário]</text>
+
+  <line x1="370" y1="135" x2="232" y2="298" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="262" y="250" font-size="11" text-anchor="end" fill="#333">cancelar</text>
+
+  <line x1="230" y1="135" x2="368" y2="298" stroke="#333" stroke-width="1.6" marker-end="url(#seta)"/>
+  <text x="338" y="250" font-size="11" fill="#333">falta</text>
+
+  <!-- legenda -->
+  <rect x="610" y="270" width="350" height="110" rx="8" fill="#fafafa" stroke="#bbb"/>
+  <text x="625" y="292" font-size="12" font-weight="bold" fill="#333">Legenda</text>
+  <rect x="625" y="302" width="26" height="16" rx="4" fill="#fff" stroke="#333"/>
+  <rect x="627" y="304" width="22" height="12" rx="3" fill="none" stroke="#333"/>
+  <text x="660" y="314" font-size="11" fill="#333">borda dupla = estado final (nenhuma ação altera)</text>
+  <text x="625" y="338" font-size="11" fill="#333">[texto] = guarda (condição para a transição)</text>
+  <text x="625" y="358" font-size="11" fill="#333">cancelar pelo paciente só até 24 h antes (RN12)</text>
+  <text x="625" y="374" font-size="11" fill="#333">qualquer outra transição deve ser recusada (422)</text>
+
+  <text x="490" y="420" font-size="12" text-anchor="middle" fill="#555">Ciclo de vida da consulta no MedAgenda conforme a RN11 (desenho do grupo)</text>
+</svg>
