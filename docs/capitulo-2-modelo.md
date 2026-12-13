@@ -342,9 +342,9 @@ R3 e R4 mostram que o sistema não confere o status da consulta anterior (DEF-01
 
 Antes de escrever os casos, nós desenhamos o diagrama de estados da consulta a partir do texto da RN11 (Figura 1). Com ele listamos as transições permitidas e as que a API deveria recusar.
 
-![Figura 1. Diagrama de estados da consulta](figuras/diagrama-estados-consulta.png)
+![Figura 1 · Diagrama de estados da consulta](figuras/diagrama-estados-consulta.png)
 
-*Figura 1. Diagrama de estados do ciclo de vida da consulta (RN11). Fonte: elaborado pelo grupo.*
+Figura 1 · Diagrama de estados da consulta (RN11), desenhado pelo grupo.
 
 A partir dele montamos a tabela de transições, com as válidas e algumas inválidas:
 
@@ -704,25 +704,25 @@ Fizemos duas sessões, cada uma com charter, anotações com horário, achados e
 
 **Prints principais**
 
-![Figura 2. "dor no peito" recebe a orientação do SAMU; "DOR NO PEITO" recebe "Não entendi" (DEF-008), em print tirado às 10:15, 19 minutos depois do fim da sessão](exploratorio/evidencias/SE-01-chat-maiusculas-10h15.png)
+![Figura 2 · "dor no peito" recebe a orientação do SAMU; "DOR NO PEITO" recebe "Não entendi" (DEF-008), em print tirado às 10:15, 19 minutos depois do fim da sessão](exploratorio/evidencias/SE-01-chat-maiusculas-10h15.png)
 
-*Figura 2. "dor no peito" recebe a orientação do SAMU; "DOR NO PEITO" recebe "Não entendi" (DEF-008), em print tirado às 10:15, 19 minutos depois do fim da sessão. Fonte: print da sessão.*
+Figura 2 · "dor no peito" recebe a orientação do SAMU; "DOR NO PEITO" recebe "Não entendi" (DEF-008), em print tirado às 10:15, 19 minutos depois do fim da sessão. Fonte: print da sessão.
 
-![Figura 3. "estou passando mal" e "vou desmaiar" sem orientação de urgência (DEF-030)](exploratorio/evidencias/SE-01-chat-vou-desmaiar.png)
+![Figura 3 · "estou passando mal" e "vou desmaiar" sem orientação de urgência (DEF-030)](exploratorio/evidencias/SE-01-chat-vou-desmaiar.png)
 
-*Figura 3. "estou passando mal" e "vou desmaiar" sem orientação de urgência (DEF-030). Fonte: print da sessão.*
+Figura 3 · "estou passando mal" e "vou desmaiar" sem orientação de urgência (DEF-030). Fonte: print da sessão.
 
-![Figura 4. Detalhe da consulta agendada para 10/12/2026, 08:00](exploratorio/evidencias/SE-01-detalhe-nova-consulta-10-12.png)
+![Figura 4 · Detalhe da consulta agendada para 10/12/2026, 08:00](exploratorio/evidencias/SE-01-detalhe-nova-consulta-10-12.png)
 
-*Figura 4. Detalhe da consulta agendada para 10/12/2026, 08:00. Fonte: print da sessão.*
+Figura 4 · Detalhe da consulta agendada para 10/12/2026, 08:00. Fonte: print da sessão.
 
-![Figura 5. A mesma consulta aparece às 11:00 na lista "Minhas consultas" (DEF-031)](exploratorio/evidencias/SE-01-lista-nova-consulta-10-12.png)
+![Figura 5 · A mesma consulta aparece às 11:00 na lista "Minhas consultas" (DEF-031)](exploratorio/evidencias/SE-01-lista-nova-consulta-10-12.png)
 
-*Figura 5. A mesma consulta aparece às 11:00 na lista "Minhas consultas" (DEF-031). Fonte: print da sessão.*
+Figura 5 · A mesma consulta aparece às 11:00 na lista "Minhas consultas" (DEF-031). Fonte: print da sessão.
 
-![Figura 6. Consulta cancelada com "Sem motivo informado" (DEF-032)](exploratorio/evidencias/SE-01-consulta-cancelada-sem-motivo.png)
+![Figura 6 · Consulta cancelada com "Sem motivo informado" (DEF-032)](exploratorio/evidencias/SE-01-consulta-cancelada-sem-motivo.png)
 
-*Figura 6. Consulta cancelada com "Sem motivo informado" (DEF-032). Fonte: print da sessão.*
+Figura 6 · Consulta cancelada com "Sem motivo informado" (DEF-032). Fonte: print da sessão.
 
 Evidências: `SE-01-conversa-assistente.json` (as 63 mensagens enviadas na sessão, com a resposta e o horário de cada uma, exportadas do histórico do chat), `SE-01-detalhe-nova-consulta-10-12.png`, `SE-01-lista-nova-consulta-10-12.png`, `SE-01-lista-carlos.png`, `SE-01-detalhe-carlos-14h.png`, `SE-01-chat-vou-desmaiar.png`, `SE-01-notificacao-cancelamento.png` e `SE-01-consulta-cancelada-sem-motivo.png` (o detalhe mostra "Cancelamento: Sem motivo informado"). O print `SE-01-chat-maiusculas-10h15.png` foi tirado às 10:15, 19 minutos depois do fim da sessão, repetindo "dor no peito" e "DOR NO PEITO" para registrar o DEF-008 na tela.
 
@@ -773,29 +773,29 @@ Fui preenchendo um formulário passo a passo durante a sessão. Os horários vê
 
 **Prints principais**
 
-![Figura 7. Relatório de 01/12 a 09/12: taxa de faltas de 32,0%, quando a RN16 dá 40,0% (DEF-006)](exploratorio/evidencias/SE-02-02-consultas-periodo.png)
+![Figura 7 · Relatório de 01/12 a 09/12: taxa de faltas de 32,0%, quando a RN16 dá 40,0% (DEF-006)](exploratorio/evidencias/SE-02-02-consultas-periodo.png)
 
-*Figura 7. Relatório de 01/12 a 09/12: taxa de faltas de 32,0%, quando a RN16 dá 40,0% (DEF-006). Fonte: print da sessão.*
+Figura 7 · Relatório de 01/12 a 09/12: taxa de faltas de 32,0%, quando a RN16 dá 40,0% (DEF-006). Fonte: print da sessão.
 
-![Figura 8. Relatório só de 09/12 com 0 consultas, com 7 na agenda do dia (DEF-005)](exploratorio/evidencias/SE-02-03-consultas-hoje.png)
+![Figura 8 · Relatório só de 09/12 com 0 consultas, com 7 na agenda do dia (DEF-005)](exploratorio/evidencias/SE-02-03-consultas-hoje.png)
 
-*Figura 8. Relatório só de 09/12 com 0 consultas, com 7 na agenda do dia (DEF-005). Fonte: print da sessão.*
+Figura 8 · Relatório só de 09/12 com 0 consultas, com 7 na agenda do dia (DEF-005). Fonte: print da sessão.
 
-![Figura 9. Financeiro da Dra. Helena: 7 atendimentos (DEF-007)](exploratorio/evidencias/SE-02-05-financeiro-helena.png)
+![Figura 9 · Financeiro da Dra. Helena: 7 atendimentos (DEF-007)](exploratorio/evidencias/SE-02-05-financeiro-helena.png)
 
-*Figura 9. Financeiro da Dra. Helena: 7 atendimentos (DEF-007). Fonte: print da sessão.*
+Figura 9 · Financeiro da Dra. Helena: 7 atendimentos (DEF-007). Fonte: print da sessão.
 
-![Figura 10. Consultas da Dra. Helena no mesmo período: 5 realizadas e 2 canceladas](exploratorio/evidencias/SE-02-06-consultas-helena.png)
+![Figura 10 · Consultas da Dra. Helena no mesmo período: 5 realizadas e 2 canceladas](exploratorio/evidencias/SE-02-06-consultas-helena.png)
 
-*Figura 10. Consultas da Dra. Helena no mesmo período: 5 realizadas e 2 canceladas. Fonte: print da sessão.*
+Figura 10 · Consultas da Dra. Helena no mesmo período: 5 realizadas e 2 canceladas. Fonte: print da sessão.
 
-![Figura 11. Detalhe da consulta às 11:30 e o PDF mostrando 14:30, sem o ano (DEF-029)](exploratorio/evidencias/SE-02-08-pdf-consultas-e-detalhe.png)
+![Figura 11 · Detalhe da consulta às 11:30 e o PDF mostrando 14:30, sem o ano (DEF-029)](exploratorio/evidencias/SE-02-08-pdf-consultas-e-detalhe.png)
 
-*Figura 11. Detalhe da consulta às 11:30 e o PDF mostrando 14:30, sem o ano (DEF-029). Fonte: print da sessão.*
+Figura 11 · Detalhe da consulta às 11:30 e o PDF mostrando 14:30, sem o ano (DEF-029). Fonte: print da sessão.
 
-![Figura 12. Período recusado, mas com os números do filtro anterior na tela (DEF-039)](exploratorio/evidencias/SE-02-10-fim-antes-do-inicio.png)
+![Figura 12 · Período recusado, mas com os números do filtro anterior na tela (DEF-039)](exploratorio/evidencias/SE-02-10-fim-antes-do-inicio.png)
 
-*Figura 12. Período recusado, mas com os números do filtro anterior na tela (DEF-039). Fonte: print da sessão.*
+Figura 12 · Período recusado, mas com os números do filtro anterior na tela (DEF-039). Fonte: print da sessão.
 
 Evidências: `SE-02-01-inicio.png`, `SE-02-01b-agenda-hoje.png`, `SE-02-02-consultas-periodo.png`, `SE-02-03-consultas-hoje.png`, `SE-02-04-financeiro-hoje.png`, `SE-02-05-financeiro-helena.png`, `SE-02-06-consultas-helena.png`, `SE-02-07-pdf-financeiro.png`, `SE-02-08-pdf-consultas-e-detalhe.png`, `SE-02-10-fim-antes-do-inicio.png`, `SE-02-10b-datas-vazias.png`, `SE-02-11-medica-financeiro.png`, `SE-02-11b-medica-consultas.png`, `SE-02-12-receita-pdf.png`, `SE-02-12b-consulta-sem-atestado.png`, e os PDFs baixados na sessão: `SE-02-relatorio-financeiro-helena.pdf`, `SE-02-relatorio-consultas-helena.pdf` e `SE-02-receita-thiago.pdf`. Os resultados de 1 ano, de 1 ano e 1 dia e do financeiro do mês com todos os médicos ficaram anotados no formulário, sem print.
 

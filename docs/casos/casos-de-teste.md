@@ -294,9 +294,9 @@ R3 e R4 mostram que o sistema não confere o status da consulta anterior (DEF-01
 
 Antes de escrever os casos, nós desenhamos o diagrama de estados da consulta a partir do texto da RN11 (Figura 1). Com ele listamos as transições permitidas e as que a API deveria recusar.
 
-![Figura 1. Diagrama de estados da consulta](../figuras/diagrama-estados-consulta.png)
+![Figura 1 · Diagrama de estados da consulta](../figuras/diagrama-estados-consulta.png)
 
-*Figura 1. Diagrama de estados do ciclo de vida da consulta (RN11). Fonte: elaborado pelo grupo.*
+Figura 1 · Diagrama de estados da consulta (RN11), desenhado pelo grupo.
 
 A partir dele montamos a tabela de transições, com as válidas e algumas inválidas:
 
