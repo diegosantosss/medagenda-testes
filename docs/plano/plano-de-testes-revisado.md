@@ -2,7 +2,7 @@
 
 ### Nota de revisão: o que mudou e por quê
 
-O plano da Entrega 1 era mais uma proposta do que um plano de verdade. Ele descrevia o sistema, o ambiente e uma estratégia geral, mas não tinha matriz de riscos, critérios de entrada e saída, nem um processo de defeitos definido. Depois que começamos a executar os testes de API e a ler o código da aplicação, ficou claro o que precisava mudar:
+O plano da Entrega 1 descrevia o sistema, o ambiente e uma estratégia geral, mas faltava bastante informação: matriz de riscos, critérios de entrada e saída e um processo para tratar defeitos. Isso só ficou claro quando começamos a rodar os testes de API e a ler o código da aplicação. O que mudou, e por quê:
 
 | O que mudou | Por quê |
 | --- | --- |
@@ -49,7 +49,7 @@ O plano da Entrega 1 era mais uma proposta do que um plano de verdade. Ele descr
 
 ### 2.1.3 Análise de riscos
 
-Probabilidade (P) e impacto (I) de 1 a 3. Nível = P × I. Consideramos alto de 6 a 9, médio de 3 a 4 e baixo de 1 a 2. O impacto foi pensado principalmente no paciente: segurança, privacidade, dinheiro e tempo.
+Demos nota de 1 a 3 para a probabilidade (P) e para o impacto (I), e o nível é P × I. De 6 a 9 contamos como alto, 3 e 4 como médio, 1 e 2 como baixo. Para a nota de impacto pensamos antes no paciente (segurança, privacidade, dinheiro, tempo).
 
 | ID | Risco | P | I | Nível | Estratégia |
 | --- | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Probabilidade (P) e impacto (I) de 1 a 3. Nível = P × I. Consideramos alto de 
 
 ### 2.1.4 Abordagem
 
-**Níveis de teste.** Fizemos teste de sistema (o MedAgenda inteiro rodando no Docker) e teste de aceitação baseado na especificação. Não fizemos teste de unidade porque o código não é nosso e não podemos alterá-lo.
+**Níveis de teste.** Fizemos teste de sistema, com o MedAgenda inteiro no Docker, e teste de aceitação em cima da especificação. Teste de unidade ficou de fora, já que o código não é nosso e não podemos mexer nele.
 
 **Tipos de teste.**
 - Funcional: regras de negócio e fluxos de cada perfil.
@@ -128,7 +128,7 @@ Se algum critério de saída não for atingido, o parecer é de **não liberaç�
 - Mais de 30% dos casos da rodada ficam bloqueados pelo mesmo problema.
 - Percebemos que os dados foram alterados no meio da rodada por outra suíte. Nesse caso refazemos o seed e começamos de novo.
 
-**Ruptura** (usado no teste de stress do capítulo 3): consideramos que a API quebrou no degrau em que a taxa de erros passa de 5% ou o p95 passa de 5 segundos.
+**Ruptura** (usado no teste de stress do capítulo 3): a API é dada como quebrada no primeiro degrau em que os erros passam de 5% ou o p95 passa de 5 segundos.
 
 ### 2.1.6 Ambiente e dados de teste
 
@@ -143,7 +143,7 @@ docker compose -f medagenda/docker-compose.yml -f docker-compose.test.yml exec -
 O arquivo `docker-compose.test.yml` só troca o banco para `medagenda_qa` e desliga o seed automático. Ele não altera o código da aplicação. Para os testes manuais pela interface, também vale subir o sistema do jeito do guia (`docker compose up --build` dentro de `medagenda/`).
 
 **Máquina usada na execução do capítulo 2:**
-- Notebook com Intel Core i5-1235U e 7,7 GB de RAM
+- Notebook com Intel Core i5-1235U e 8 GB de RAM
 - Windows 11 Home
 - Docker Engine 29.10.1 e Node.js 26
 - Navegadores: Chrome 156 e Firefox 161
@@ -162,7 +162,7 @@ Os testes automatizados criam os próprios usuários, pacientes e consultas e ap
 **Regras que dependem de data e hora.** O seed gera as consultas a partir do dia em que roda (dois meses para trás e algumas semanas para frente). Por isso:
 - calculamos as datas dos casos sempre em relação ao momento da execução ("amanhã às 10h", "daqui a 1h59"), nunca com data fixa;
 - usamos o fuso de Brasília (`TZ=America/Sao_Paulo`);
-- nos limites de 2 h e 24 h, usamos uma margem de 1 minuto em volta da fronteira para não depender da latência da rede;
+- Nos testes automatizados documentados por Diego, foram utilizadas antecedências de 119 e 121 minutos para RN08 e de 1439 e 1441 minutos (23h59 e 24h01) para RN12. Os limites exatos de 2 e 24 horas não foram validados com relógio controlado.
 - estados difíceis de alcançar pela tela, como consulta de hoje "em atendimento" ou consulta realizada há 20 dias, são preparados direto no banco, e isso fica escrito nas pré-condições do caso;
 - anotamos a data e a hora de cada execução.
 
@@ -170,10 +170,10 @@ Os testes automatizados criam os próprios usuários, pacientes e consultas e ap
 
 | Integrante | Papel |
 | --- | --- |
-| Diego dos Santos Silva | Base do repositório e do ambiente, automação de API e BDD, pipeline no GitHub Actions e o capítulo 3 inteiro (JMeter) |
-| Nicolas Alves Martins | Capítulo 2: plano revisado, casos de teste, sessões exploratórias, matriz de rastreabilidade, referências e conclusão |
-| Juan Pablo Amaral Honório | |
-| Roberto Braga de Oliveira Filho | |
+| Diego dos Santos Silva | Base do repositório e do ambiente, automação de API e BDD, pipeline no GitHub Actions e documentação dos 21 casos CT-DS-001 a CT-DS-021, com resultados, evidências, resumo da execução e contribuição para a matriz de rastreabilidade. |
+| Nicolas Alves Martins | Capítulo 2: projeto dos 126 casos de teste com as quatro técnicas (o mínimo pedido era 50); sessões exploratórias SE-01 (assistente virtual) e SE-02 (relatórios e PDFs); 11 defeitos novos, um deles crítico; matriz de rastreabilidade dos 41 requisitos; conclusão, referências e montagem do capítulo. |
+| Juan Pablo Amaral Honório | Capítulo 2: revisão do plano de testes (16 riscos, critérios de entrada, saída, suspensão e ruptura, gestão de defeitos); reexecução da suíte de 185 testes de API e casos de interface no Chrome e no Firefox. |
+| Roberto Braga de Oliveira Filho | Configurou o Apache JMeter para testar a API do MedAgenda, usando contas fictícias e requisições de login, painel, notificações, médicos, horários livres e agenda do dia. Primeiro validou o plano com 1 usuário e confirmou que todas as requisições funcionavam. Depois executou um teste de carga com 50 usuários por 5 minutos, no qual o RNF03 foi atendido. Por fim, executou um teste de stress aumentando a carga até 800 usuários, identificando que a API atende bem até 200 usuários, fica lenta com 400 e apresenta falhas a partir de 600 usuários, mas se recupera quando a carga volta para 50 usuários. |
 
 | Data | Marco | Entregável |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ Os testes automatizados criam os próprios usuários, pacientes e consultas e ap
 | até 11/12 | Capítulo 2 | Plano revisado, 50+ casos, 2 sessões exploratórias e matriz |
 | até 12/12 | Capítulo 3 | Testes de carga e stress no JMeter, com relatórios HTML |
 | 13/12 | Revisão | Conferência das listas 2.6 e 3.5 e montagem do documento final |
-| 14/12, até 23:59 | Entrega final | Link do documento final enviado no Canvas (opção URL do site), com acesso liberado ao professor |
+| 14/12, até 23:59 | Entrega final | Arquivo PDF final enviado no Canvas até 14/12/2026 às 23:59. |
 
 ### 2.1.8 Gestão de defeitos
 

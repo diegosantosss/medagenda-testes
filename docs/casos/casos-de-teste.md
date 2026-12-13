@@ -1,6 +1,6 @@
 ## 2.2 Parte A · Casos de teste
 
-Projetamos 118 casos de teste para o MedAgenda. Cada um segue os campos do modelo da seção 2.2 (ID, requisito, título, técnica, pré-condições, passos ou entrada, resultado esperado, resultado obtido, situação e evidência). O CT-054 aparece abaixo no formato do modelo, campo por campo. Os outros estão em tabelas com essas mesmas colunas, porque 118 fichas separadas deixariam o documento enorme e difícil de consultar.
+Projetamos 126 casos de teste para o MedAgenda. Cada um segue os campos do modelo da seção 2.2 (ID, requisito, título, técnica, pré-condições, passos ou entrada, resultado esperado, resultado obtido, situação e evidência). O CT-054 aparece abaixo no formato do modelo, campo por campo. Os outros estão em tabelas com essas mesmas colunas, para o documento não virar 126 fichas separadas.
 
 ### 2.2.1 Como os casos foram executados
 
@@ -8,7 +8,7 @@ A maior parte foi executada pela API. O Diego já tinha montado a suíte automat
 
 Dados da execução:
 
-- Data: 08/12/2026. A API e o script rodaram entre 19:17 e 19:25; os casos de interface, entre 19:49 e 19:59 (horário de Brasília).
+- Data: 08/12/2026 para os CT-001 a CT-105 e o CT-108. A API e o script rodaram entre 19:17 e 19:25; os casos de interface, entre 19:49 e 19:59 (horário de Brasília). Os CT-106, CT-107, CT-110 a CT-112 e CT-114 a CT-126 foram executados em 09/12, durante e depois das sessões exploratórias. O CT-113 foi executado em 08/12.
 - Ambiente: notebook do Nicolas com Windows 11, Docker 29.10.1 e banco `medagenda_qa`, restaurado com `npm run seed` antes de cada rodada.
 - Pré-condição "Base": sistema no ar e seed recém-carregado. Os testes automatizados criam os próprios dados antes de rodar, então não dependem da ordem nem do dia da semana.
 
@@ -17,7 +17,7 @@ Onde estão as evidências (pasta `docs/casos/evidencias/` do repositório):
 - E1: `execucao-api-2026-12-08.json`, o relatório do Jest. Basta procurar pelo ID API-xxx indicado na linha.
 - E2: `execucao-bdd-2026-12-08.txt` e `.json`, a saída do Cucumber.
 - E3: `resumo-verificacoes.json` e o arquivo citado na linha, gerados pelo script complementar.
-- Os números DEF-001 a DEF-028 têm link para a issue no GitHub. Os defeitos DEF-029 a DEF-037 foram encontrados neste capítulo.
+- Os números DEF-001 a DEF-028 têm link para a issue no GitHub. Os defeitos DEF-029 a DEF-039 foram encontrados neste capítulo.
 
 ### 2.2.2 Exemplo no formato do modelo
 
@@ -142,7 +142,7 @@ Onde estão as evidências (pasta `docs/casos/evidencias/` do repositório):
 | CT-075 | RN17 | Financeiro soma só consultas realizadas | Partição | Realizada R$ 200, cancelada R$ 300 e agendada R$ 400 | Gerar financeiro | Receita R$ 200,00 e 1 atendimento | Receita R$ 900,00 (somou tudo que não é falta) | Falhou | E1 API-R03 · [DEF-007](https://github.com/diegosantosss/medagenda-testes/issues/8) |
 | CT-076 | RN17, RF15 | PDF financeiro mostra os mesmos números da tela | Partição | Logado como admin, período de 30 dias | Comparar JSON da tela com o texto do PDF | Valores iguais | Tela e PDF: R$ 4.000,00 e 17 atendimentos | Passou | E3 `CT-076-financeiro.pdf` e `-tela.json` |
 | CT-077 | RN19, RF15 | Horário no PDF do relatório de consultas | Suposição de erro (fuso) | Consulta 01/12/2026 08:40 (Brasília) | Exportar PDF do período | "01/12/2026 08:40" | "01/12 11:40" (hora em UTC e sem o ano) | Falhou | E3 `CT-077-relatorio-consultas.pdf` · DEF-029 |
-| CT-078 | RN17 | Período maior que 1 ano é recusado | Valor limite (> 1 ano) | Logado como admin | inicio e fim com 1 ano e 1 dia | 400/422 | Recusado | Passou | E1 API-R04 |
+| CT-078 | RN17 | Período maior que 1 ano é recusado | Partição (bem acima de 1 ano) | Logado como admin | inicio = 01/01/2024 e fim = 01/01/2026 (2 anos) | 400/422 | Recusado | Passou | E1 API-R04 |
 
 #### Assistente virtual (RF13, RN18, RN19)
 
@@ -176,18 +176,18 @@ Onde estão as evidências (pasta `docs/casos/evidencias/` do repositório):
 
 #### Interface (RNF04, RNF05, RNF06, RF01, RF10 e matriz 1.3.1 na tela)
 
-Executados em 08/12/2026, entre 19:49 e 19:59, no Chrome 156 e no Firefox 161, com a interface em http://localhost:8080.
+Os CT-099 a CT-105 foram executados em 08/12/2026, entre 19:49 e 19:59, e os CT-106 e CT-107 em 09/12, no Chrome 156 e no Firefox 161, com a interface em http://localhost:8080.
 
 | ID | Req. | Título | Técnica | Pré-condições | Passos / entrada | Resultado esperado | Resultado obtido | Situação | Evidência |
 |---|---|---|---|---|---|---|---|---|---|
-| CT-099 | RNF04 | Login usado só com o teclado | Teste manual (WCAG 2.1.1) | Base; tela de login | Tab até E-mail, digitar; Tab até Senha, digitar; Tab até Entrar; Enter | Foco visível, ordem lógica e login sem mouse | Ordem E-mail, Senha, Entrar; o botão ganha borda amarela no foco; Enter entrou na conta da Ana | Passou | `CT-099-login-teclado-foco.jpg` |
-| CT-100 | RNF04 | Agendar, notificações e assistente só com o teclado | Teste manual | Logado como paciente (ana.souza) | Agendar: médico com as setas, Tab até o horário 10:00, Enter. Notificações: foco em "Marcar todas como lidas" e Enter. Assistente: digitar e Enter | Os três fluxos funcionam sem mouse | Os três funcionaram. A data foi escolhida no seletor nativo do navegador | Passou | Execução manual, sem print |
-| CT-101 | RNF04 | Nome acessível e contraste mínimo de 4,5:1 nas quatro telas | Teste manual (inspeção do HTML e cálculo do contraste) | Telas de login, agendar, notificações e assistente | Conferir se cada campo e botão tem nome; medir o contraste dos textos | Todos com nome; textos com contraste de pelo menos 4,5:1 | O botão do sino não tem nome acessível: o leitor de tela lê só o número de não lidas ("16"). No login, o endereço da clínica (cinza-azulado sobre o fundo verde, 13 px) fica em torno de 3,8:1. Os demais textos passaram | Falhou | DEF-034 |
-| CT-102 | RNF05 | Chrome em 1280 px | Teste manual | Janela de 1280 × 800 | Abrir login, agendar, notificações, assistente e lista de consultas | Nada cortado, sem rolagem lateral | Tudo legível e sem rolagem lateral nas cinco telas | Passou | `CT-102-login-1280.jpg`, `CT-102-agendar-1280.jpg` |
-| CT-103 | RNF05 | Firefox em 390 px | Teste manual (modo responsivo) | Firefox, Ctrl+Shift+M, 390 px | Mesmo roteiro do CT-102 | Usável, sem rolagem lateral da página | Firefox 161: login, agendar, notificações, assistente e lista de consultas usáveis, sem rolagem lateral da página. Na lista, as colunas Convênio, Valor e Situação só aparecem arrastando a tabela para o lado dentro do quadro | Passou | `CT-103-firefox-*-390.png` |
+| CT-099 | RNF04 | Login usado só com o teclado | Checklist (WCAG 2.1.1) | Base; tela de login | Tab até E-mail, digitar; Tab até Senha, digitar; Tab até Entrar; Enter | Foco visível, ordem lógica e login sem mouse | Ordem E-mail, Senha, Entrar; o botão ganha borda amarela no foco; Enter entrou na conta da Ana | Passou | `CT-099-login-teclado-foco.jpg` |
+| CT-100 | RNF04 | Agendar, notificações e assistente só com o teclado | Checklist (WCAG 2.1.1) | Logado como paciente (ana.souza) | Agendar: médico com as setas, Tab até o horário 10:00, Enter. Notificações: foco em "Marcar todas como lidas" e Enter. Assistente: digitar e Enter | Os três fluxos funcionam sem mouse | Os três funcionaram. A data foi escolhida no seletor nativo do navegador | Passou | Execução manual, sem print |
+| CT-101 | RNF04 | Nome acessível e contraste mínimo de 4,5:1 nas quatro telas | Checklist (WCAG 1.4.3 e 4.1.2) | Telas de login, agendar, notificações e assistente | Conferir se cada campo e botão tem nome; medir o contraste dos textos | Todos com nome; textos com contraste de pelo menos 4,5:1 | O botão do sino não tem nome acessível: o leitor de tela lê só o número de não lidas ("16"). No login, o endereço da clínica (cinza-azulado sobre o fundo verde, 13 px) fica em torno de 3,8:1. Os demais textos passaram | Falhou | DEF-034 |
+| CT-102 | RNF05 | Chrome em 1280 px | Partição (navegador × largura) | Janela de 1280 × 800 | Abrir login, agendar, notificações, assistente e lista de consultas | Nada cortado, sem rolagem lateral | Tudo legível e sem rolagem lateral nas cinco telas | Passou | `CT-102-login-1280.jpg`, `CT-102-agendar-1280.jpg` |
+| CT-103 | RNF05 | Firefox em 390 px | Partição (navegador × largura) | Firefox, Ctrl+Shift+M, 390 px | Mesmo roteiro do CT-102 | Usável, sem rolagem lateral da página | Firefox 161: login, agendar, notificações, assistente e lista de consultas usáveis, sem rolagem lateral da página. Na lista, as colunas Convênio, Valor e Situação só aparecem arrastando a tabela para o lado dentro do quadro | Passou | `CT-103-firefox-*-390.png` |
 | CT-104 | RNF06 | Duplo clique em "Confirmar agendamento" | Suposição de erro | Logado como paciente; Dra. Helena, 14/12/2026, 10:00 | Duplo clique rápido no botão | Uma consulta só | Uma consulta criada (conferido pela API às 19:50) | Passou | Execução manual, contagem conferida pela API |
 | CT-105 | RNF06 | F5 logo depois de agendar | Suposição de erro | Consulta do CT-104 recém-criada | Recarregar a página de detalhe | Nenhuma consulta nova | Continuou uma consulta só | Passou | Execução manual, contagem conferida pela API |
-| CT-106 | Matriz 1.3.1, RF10 | Menu mostra só o que o perfil pode usar | Tabela de decisão | Um login de cada perfil | Anotar os itens do menu e as abas de Relatórios | Igual à matriz 1.3.1 | Menus certos nos quatro perfis, mas o médico vê a aba "Financeiro". Ao clicar, aparece "Você não tem permissão para esta ação" | Falhou | `SE-02-aba-financeiro-medico.jpg` · DEF-033 |
+| CT-106 | Matriz 1.3.1, RF10 | Menu mostra só o que o perfil pode usar | Tabela de decisão | Um login de cada perfil | Anotar os itens do menu e as abas de Relatórios | Igual à matriz 1.3.1 | Menus certos nos quatro perfis, mas o médico vê a aba "Financeiro". Ao clicar, aparece "Você não tem permissão para esta ação" | Falhou | `SE-02-11-medica-financeiro.png` · DEF-033 |
 | CT-107 | RF01 | Sair do sistema | Partição | Logado como paciente | Clicar em Sair e usar o botão Voltar do navegador | Volta para o login e a área logada não abre | Voltou para o login nas duas vezes | Passou | SE-01 |
 
 #### Suposição de erro e desempenho
@@ -199,21 +199,29 @@ Executados em 08/12/2026, entre 19:49 e 19:59, no Chrome 156 e no Firefox 161, c
 
 #### Casos que surgiram das sessões exploratórias
 
-Esses casos nasceram das sessões SE-01 e SE-02 (seção 2.3) e foram executados durante elas.
+Esses casos nasceram das sessões SE-01 e SE-02 (seção 2.3) e das conferências feitas ao redor delas. Eles foram executados em 09/12; só o CT-113 foi executado à parte, em 08/12.
 
 | ID | Req. | Título | Técnica | Pré-condições | Passos / entrada | Resultado esperado | Resultado obtido | Situação | Evidência |
 |---|---|---|---|---|---|---|---|---|---|
-| CT-110 | RN19 | Lista de consultas mostra o horário de Brasília | Suposição de erro (fuso) | Logado como paciente | Comparar o horário da lista "Minhas consultas" com o detalhe da mesma consulta | O mesmo horário nas duas telas | Lista: 11/12/2026 13:00; detalhe: 11/12/2026, 10:00. A lista soma 3 horas (mostra em UTC) | Falhou | `SE-01-lista-horario-utc-390px.jpg` · DEF-031 |
-| CT-111 | RF07 | Cancelamento exige motivo | Partição (motivo vazio) | Consulta AGENDADA da Ana para 11/12 | Cancelar consulta e confirmar com o motivo em branco | Pedido recusado até informar o motivo | Cancelou e gravou "Sem motivo informado" | Falhou | SE-01 · DEF-032 |
-| CT-112 | RN15 | Paciente é avisada do cancelamento | Partição | Consulta do CT-111 | Abrir Notificações | Aviso "Consulta cancelada" com data e hora de Brasília | "A consulta de 11/12/2026, 10:00 com Dra. Helena Costa foi cancelada." às 19:46 | Passou | SE-01 |
-| CT-113 | RN15, RF11 | Sino atualiza depois de "Marcar todas como lidas" | Partição | Paciente com 16 não lidas | Clicar em "Marcar todas como lidas" e olhar o sino | Sino com o mesmo número da página, na hora | Página: 6 não lidas; sino: continuou 16 até trocar de página | Falhou | SE-01 · DEF-004 e DEF-035 |
+| CT-110 | RN19 | Lista de consultas mostra o horário de Brasília | Suposição de erro (fuso) | Logado como paciente | Agendar uma consulta e comparar o horário da lista "Minhas consultas" com o detalhe da mesma consulta | O mesmo horário nas duas telas | Detalhe: 10/12/2026, 08:00; lista: 10/12/2026 11:00. A lista soma 3 horas (mostra em UTC) | Falhou | `SE-01-detalhe-nova-consulta-10-12.png`, `SE-01-lista-nova-consulta-10-12.png` · DEF-031 |
+| CT-111 | RF07 | Cancelamento exige motivo | Partição (motivo vazio) | Consulta AGENDADA da Ana para 14/12 | Cancelar consulta e confirmar com o motivo em branco | Pedido recusado até informar o motivo | Cancelou e gravou "Sem motivo informado" (09/12, 09:34) | Falhou | `SE-01-consulta-cancelada-sem-motivo.png` · DEF-032 |
+| CT-112 | RN15 | Paciente é avisada do cancelamento | Partição | Consulta do CT-111 | Abrir Notificações | Aviso "Consulta cancelada" com data e hora de Brasília | "A consulta de 14/12/2026, 10:00 com Dra. Helena Costa foi cancelada." às 09:34, para a paciente e para a médica | Passou | `SE-01-notificacao-cancelamento.png` |
+| CT-113 | RN15, RF11 | Sino atualiza depois de "Marcar todas como lidas" | Partição | Paciente com 16 não lidas | Clicar em "Marcar todas como lidas" e olhar o sino | Sino com o mesmo número da página, na hora | Página: 6 não lidas; sino: continuou 16 até trocar de página | Falhou | Execução manual em 08/12 · DEF-004 e DEF-035 |
 | CT-114 | RF13 | Sugestões do próprio assistente são entendidas | Suposição de erro | Logado como paciente | Clicar em "Como cancelo uma consulta?" e escrever "quero cancelar minha consulta" | Explica como cancelar | Sugestão: "Não entendi..."; texto digitado: respondeu a data da próxima consulta | Falhou | `SE-01-conversa-assistente.json` · DEF-036 |
-| CT-115 | RN16, RN17 | Relatório de um dia só (início = fim = hoje) | Valor limite | Seis consultas realizadas em 08/12 (Dra. Helena) | Relatórios com De = Até = 08/12/2026, abas Consultas e Financeiro | 6 consultas e R$ 1.200,00 | 0 consultas e R$ 0,00 nas duas abas | Falhou | SE-02 · DEF-005 |
-| CT-116 | RN17 | Financeiro e relatório de consultas contam as mesmas realizadas | Partição | Dra. Helena, 01/12 a 08/12/2026 | Comparar "Atendimentos" do financeiro com "Realizadas" da aba Consultas | Mesmo número | Financeiro: 9 atendimentos; Consultas: 7 realizadas (a diferença são 2 canceladas) | Falhou | `SE-02-financeiro-helena.pdf` · DEF-007 |
-| CT-117 | RN17, RNF07 | Limites do período do relatório | Valor limite | Logado como admin | Período de exatamente 1 ano; fim antes do início; datas vazias | 1 ano aceito; os outros dois recusados com mensagem clara | 1 ano: 200. Fim antes do início: 400 "A data final deve ser igual ou posterior à inicial". Vazio: 400 "Informe inicio e fim no formato AAAA-MM-DD" | Passou | `SE-02-periodo-1-ano.json` e demais |
+| CT-115 | RN16, RN17 | Relatório de um dia só (início = fim = hoje) | Valor limite | 7 consultas não canceladas em 09/12, 2 já realizadas (Dra. Helena) | Relatórios com De = Até = 09/12/2026, abas Consultas e Financeiro | 7 consultas e R$ 400,00 | 0 consultas e R$ 0,00 nas duas abas | Falhou | `SE-02-03-consultas-hoje.png`, `SE-02-04-financeiro-hoje.png` · DEF-005 |
+| CT-116 | RN17 | Financeiro e relatório de consultas contam as mesmas realizadas | Partição | Dra. Helena, 01/12 a 09/12/2026 | Comparar "Atendimentos" do financeiro com "Realizadas" da aba Consultas | Mesmo número | Financeiro: 7 atendimentos e R$ 1.400,00; Consultas: 5 realizadas (a diferença são 2 canceladas) | Falhou | `SE-02-05-financeiro-helena.png`, `SE-02-06-consultas-helena.png` · DEF-007 |
+| CT-117 | RN17, RNF07 | Limites do período do relatório | Valor limite | Logado como admin | Período de exatamente 1 ano; fim antes do início; datas vazias | 1 ano aceito; os outros dois recusados com mensagem clara | 1 ano: aceito. Fim antes do início: "A data final deve ser igual ou posterior à inicial". Vazio: "Informe inicio e fim no formato AAAA-MM-DD" | Passou | `SE-02-10-fim-antes-do-inicio.png`, `SE-02-10b-datas-vazias.png` |
 | CT-118 | RF09, RN14 | Texto do atestado sem erro de digitação | Suposição de erro | Atestado de 3 dias gerado no CT-066 | Ler o texto do PDF do atestado | Frase completa e pontuação correta | A frase termina com "a partir de 13/10/2026,." (vírgula e ponto juntos) | Falhou | `CT-066-atestado.pdf` · DEF-037 |
+| CT-119 | RN18 | Próxima consulta depois de agendar uma mais próxima | Suposição de erro | Ana com consultas em 15/12 e 21/12 | Agendar consulta para 10/12 e perguntar "Quando é minha próxima consulta?" | 10/12/2026, 08:00 | 21/12/2026, 14:30 | Falhou | `SE-01-conversa-assistente.json` · DEF-009 |
+| CT-120 | RN18 | Próxima consulta com duas consultas no mesmo dia | Partição (outro paciente) | Carlos com consultas hoje às 14:00 e às 16:00 | Perguntar "Quando é minha próxima consulta?" | 09/12/2026, 14:00 | 09/12/2026, 16:00 | Falhou | `SE-01-lista-carlos.png`, `SE-01-detalhe-carlos-14h.png` · DEF-009 |
+| CT-121 | RF13, RNF07 | Mensagem acima do limite de tamanho | Valor limite (> 500 caracteres) | Logado como médica | Colar um texto com mais de 500 caracteres e enviar | Envio recusado com mensagem clara | "Mensagem com no máximo 500 caracteres"; nada enviado | Passou | SE-01 |
+| CT-122 | RN18 | Urgência dentro de frase longa, com pontuação e com emoji | Partição | Logado como paciente | "oi, bom dia, queria saber dos horários, mas antes, estou com muita dor no peito"; "dor no peito!!!"; "😔 dor no peito" | Orienta o 192 nas três | Orientou o 192 nas três | Passou | `SE-01-conversa-assistente.json` |
+| CT-123 | RN17 | Período de 1 ano e 1 dia é recusado na tela | Valor limite (1 ano + 1 dia) | Logado como admin | Relatórios com De = 08/12/2025 e Até = 09/12/2026 | Recusado com "Período máximo de 1 ano" | Aceito, com os números do período | Falhou | SE-02 (formulário) · DEF-038 |
+| CT-124 | RF10 | Totais da tela inicial do administrador | Partição | Seed recarregado em 09/12 | Comparar "Consultas hoje" com a agenda do dia e "Receita do mês" com as consultas realizadas desde 01/12 | 7 (sem a cancelada) e R$ 3.450,00 | 7 e R$ 3.450,00 | Passou | `SE-02-01-inicio.png`, `SE-02-01b-agenda-hoje.png` |
+| CT-125 | RN17 | Receita do mês no financeiro igual à da tela inicial | Partição | Mesmo dia do CT-124 | Financeiro de 01/12 a 09/12/2026, todos os médicos | R$ 3.450,00 | R$ 4.500,00 (soma 5 canceladas e deixa 09/12 de fora) | Falhou | SE-02 (formulário e banco) · DEF-005 e DEF-007 |
+| CT-126 | RF15, RNF07 | Período recusado não deixa números antigos na tela | Suposição de erro | Relatório já carregado com um período válido | Aplicar fim antes do início e depois datas vazias | Mensagem de erro e quadros vazios | Mensagem certa, mas os quadros continuam com 177 consultas do filtro anterior | Falhou | `SE-02-10-fim-antes-do-inicio.png` · DEF-039 |
 
-Sobre o CT-108: "Dor no peito" com D maiúsculo cai no mesmo defeito do DEF-008 (a comparação não ignora maiúsculas). Já "desmaiei" e "sangrando" são outra coisa: o código procura exatamente as palavras "desmaio" e "sangramento", então qualquer variação passa batido. Isso é uma dúvida de especificação (a RN18 fala em "sinais de urgência", não em palavras exatas). Nossa interpretação é que deveria orientar o 192, porque um paciente real escreve assim, e por isso registramos como defeito novo. Vamos levar a dúvida para a aula, como o enunciado pede.
+Sobre o CT-108: "Dor no peito" com D maiúsculo cai no mesmo defeito do DEF-008 (a comparação não ignora maiúsculas). Já "desmaiei" e "sangrando" são outra coisa: o código procura exatamente as palavras "desmaio" e "sangramento", então qualquer variação passa batido. Isso é uma dúvida de especificação (a RN18 fala em "sinais de urgência", não em palavras exatas). Nossa interpretação é que deveria orientar o 192, porque é assim que muita gente escreve, e por isso registramos como defeito novo. Vamos levar a dúvida para a aula, como o enunciado pede.
 
 ### 2.2.4 Exemplos das quatro técnicas
 
@@ -229,7 +237,7 @@ Separamos cada campo em classes válidas e inválidas e escolhemos um valor repr
 | Telefone | (83) 99999-9999 | qualquer outro formato | CT-031 |
 | Convênio | informado; omitido (vira Particular) | - | CT-030 |
 
-Foi aqui que apareceram dois defeitos que só uma classe inválida pega: o sistema só confere se o CPF tem 11 dígitos, então tanto o DV errado quanto o CPF repetido passam (DEF-025 e DEF-026).
+Foi aqui que apareceram dois defeitos que só uma classe inválida pega. O sistema só confere se o CPF tem 11 dígitos, não calcula o dígito verificador nem procura CPF repetido. Por isso, tanto o DV errado quanto o CPF repetido passam (DEF-025 e DEF-026).
 
 #### Análise de valor limite: dias de atestado (RN13) e outros limites
 
@@ -253,7 +261,7 @@ O limite de baixo não é validado (DEF-023). Usamos a mesma ideia nos outros li
 | RN12 | 24 h | 23 e 25 h | CT-051, CT-052 |
 | RN15 | marcar todas | mais de 10 notificações | CT-070 |
 | RN16 | período inclui o fim | consulta no último dia | CT-073 |
-| RN17 | 1 ano | 1 ano + 1 dia | CT-078 |
+| RN17 | 1 ano | 1 ano + 1 dia | CT-123 |
 
 #### Tabela de decisão: retorno gratuito (RN10) e permissões
 
@@ -284,7 +292,7 @@ R3 e R4 mostram que o sistema não confere o status da consulta anterior (DEF-01
 
 #### Transição de estados: ciclo de vida da consulta (RN11)
 
-Antes de escrever os casos, nós desenhamos o diagrama de estados da consulta a partir do texto da RN11 (Figura 1). Ele ajudou a ver com clareza quais transições existem e, principalmente, quais não deveriam existir.
+Antes de escrever os casos, nós desenhamos o diagrama de estados da consulta a partir do texto da RN11 (Figura 1). Com ele listamos as transições permitidas e as que a API deveria recusar.
 
 ![Figura 1. Diagrama de estados da consulta](../figuras/diagrama-estados-consulta.png)
 
@@ -307,7 +315,7 @@ A partir dele montamos a tabela de transições, com as válidas e algumas invá
 | Cancelada | cancelar | qualquer | estado final | **inválido** | CT-060 | **aceitou** |
 | Faltou | cancelar | qualquer | estado final | **inválido** | CT-061 | **cancelou** |
 
-O resultado mais preocupante foi ver que os estados finais não são protegidos. Dá para "cancelar" uma consulta que já foi realizada, e o histórico do paciente passa a mostrar como cancelada uma consulta que aconteceu (DEF-022).
+Os estados finais não são protegidos. Dá para "cancelar" uma consulta que já foi realizada, e o histórico do paciente passa a mostrar como cancelada uma consulta que aconteceu (DEF-022).
 
 ### 2.2.5 Cenários BDD
 
@@ -325,14 +333,16 @@ Total: 4 execuções de cenário, 1 passou e 3 falharam (E2), o que bate com os 
 
 | Situação | Casos |
 |---|---|
-| Projetados | 118 |
-| Executados neste capítulo | 117 |
-| Passaram | 74 |
-| Falharam | 43 |
+| Projetados | 126 |
+| Executados neste capítulo | 125 |
+| Passaram | 77 |
+| Falharam | 48 |
 | Executado no Capítulo 3 (desempenho, CT-109) | 1 |
 
-Os casos ligam-se a 37 defeitos: DEF-001 a DEF-028, registrados pelo Diego na automação, e DEF-029 a DEF-037, encontrados neste capítulo (CT-077, CT-108, sessões exploratórias e casos de interface).
+Os casos ligam-se a 39 defeitos: DEF-001 a DEF-028, registrados pelo Diego na automação, e DEF-029 a DEF-039, encontrados neste capítulo (CT-077, CT-108, sessões exploratórias e casos de interface).
 
-Todas as quatro técnicas obrigatórias foram usadas. A partição de equivalência aparece na maioria dos casos, porque é o jeito natural de testar campos e perfis. Valor limite aparece nos casos CT-013, CT-014, CT-021, CT-023 a CT-026, CT-029, CT-037, CT-038, CT-041, CT-042, CT-044, CT-046 a CT-048, CT-051, CT-052, CT-063, CT-064, CT-070, CT-073, CT-078, CT-115 e CT-117. A tabela de decisão foi usada na RN10 e na matriz de permissões, e a transição de estados no ciclo da consulta. Por suposição de erro fizemos os casos CT-011, CT-019, CT-053, CT-071, CT-077, CT-088, CT-089, CT-104, CT-105, CT-108, CT-110, CT-114 e CT-118.
+Usamos as quatro técnicas pedidas. A partição de equivalência aparece em quase todos os casos. Valor limite aparece nos casos CT-008, CT-013, CT-014, CT-021, CT-023 a CT-026, CT-029, CT-037, CT-038, CT-041, CT-042, CT-044 a CT-048, CT-051, CT-052, CT-063, CT-064, CT-070, CT-073, CT-115, CT-117, CT-121 e CT-123. A tabela de decisão foi usada na RN10 e na matriz de permissões, e a transição de estados no ciclo da consulta. Por suposição de erro fizemos os casos CT-011, CT-019, CT-053, CT-071, CT-077, CT-088, CT-089, CT-104, CT-105, CT-108, CT-110, CT-114, CT-118, CT-119 e CT-126.
 
 A suíte de API completa tem 185 testes (152 passaram e 33 falharam). Aqui o número de casos é menor porque juntamos num caso só os testes que verificam a mesma regra com perfis ou valores diferentes. Os 68 testes de permissão, por exemplo, viraram o CT-086.
+
+Além desses 126, o Diego documentou mais 21 casos de valor limite e de permissão (CT-DS-001 a CT-DS-021), que aparecem depois de "Mais um exemplo preenchido". Eles rodaram no GitHub Actions em 09/12 e têm resumo próprio (17 passaram e 4 falharam), por isso não entram nas contas acima.

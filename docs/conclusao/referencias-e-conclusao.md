@@ -4,8 +4,8 @@
 
 Documentos da disciplina:
 
-- Plano de Testes e Validação do MedAgenda: modelo oficial e instruções da entrega final. Canvas da disciplina Teste de Software, 2026.2.
-- Apostila da disciplina Teste de Software. Canvas, 2026.2.
+- Plano de Testes e Validação do MedAgenda: modelo oficial e instruções da entrega final. Canvas da disciplina Teste de Software, 2026.2. Disponível em: https://unifacisa.instructure.com/courses/17141
+- Apostila da disciplina Teste de Software. Canvas, 2026.2. Disponível em: https://unifacisa.instructure.com/courses/17141
 - Repositório do grupo. Disponível em: https://github.com/diegosantosss/medagenda-testes
 
 Normas e conceitos:
@@ -32,31 +32,31 @@ Ferramentas (documentação oficial):
 
 ### 2.5.2 Conclusão
 
-**O MedAgenda pode ser liberado para a clínica?** Na nossa avaliação, **não**. Pelos critérios de saída que definimos no plano (seção 2.1.5), basta um critério não atingido para o parecer ser de não liberação, e hoje vários não são atingidos:
+**Parecer: o MedAgenda não pode ser liberado para a clínica.** Pelos critérios de saída que definimos no plano (seção 2.1.5), um critério só que falhe já impede a liberação, e hoje vários falham:
 
-- Há **4 defeitos críticos** em aberto: o assistente ignora urgências escritas em maiúsculas (DEF-008), a recepção lê o prontuário (DEF-010), um paciente consegue listar as consultas de outra pessoa (DEF-011) e um médico grava prontuário em consulta que não é dele (DEF-024). Os três últimos são vazamento ou alteração de dado sensível de saúde, o que esbarra direto na LGPD.
-- Há **18 defeitos de severidade alta** em aberto. A maior parte está no agendamento (data passada, sobreposição, antecedência, limite de consultas, retorno) e no ciclo de vida da consulta (estados finais que ainda podem ser alterados). O único alto novo deste capítulo é o DEF-030: "desmaiei" e "tô sangrando" não recebem a orientação do SAMU.
-- No total são **37 defeitos**: 4 críticos, 18 altos, 11 médios e 4 baixos. Nove deles (DEF-029 a DEF-037) foram encontrados neste capítulo, nas sessões exploratórias e nos testes de interface.
-- Dos 117 casos executados neste capítulo, **74 passaram e 43 falharam**. Na matriz, 34 dos 40 requisitos com resultado têm pelo menos um defeito. Só RF01, RF04, RN02, RN06, RNF05 e RNF07 passaram sem nenhuma falha.
-- O RNF03 (desempenho) depende do resultado do Capítulo 3.
+- Há **5 defeitos críticos** em aberto: o assistente ignora urgências escritas em maiúsculas (DEF-008) ou com o verbo conjugado, como "desmaiei" e "estou sangrando muito" (DEF-030), a recepção lê o prontuário (DEF-010), um paciente consegue listar as consultas de outra pessoa (DEF-011) e um médico grava prontuário em consulta que não é dele (DEF-024). Esses três últimos mexem com dado de saúde de outra pessoa, e aí já é problema de LGPD.
+- Há **17 defeitos de severidade alta** em aberto. Quase todos estão no agendamento (data passada, sobreposição, antecedência, limite de consultas, retorno) ou no ciclo de vida da consulta, em que estados finais ainda podem ser alterados.
+- No total são **39 defeitos**: 5 críticos, 17 altos, 11 médios e 6 baixos. Onze deles (DEF-029 a DEF-039) apareceram neste capítulo, a maioria nas sessões exploratórias e nos casos de interface.
+- Dos 125 casos CT executados neste capítulo, **77 passaram e 48 falharam**. Nos 21 casos CT-DS, 17 passaram e 4 falharam. Na matriz, 35 dos 40 requisitos com resultado têm pelo menos um defeito. Só RF01, RF04, RN02, RN06 e RNF05 passaram sem nenhuma falha.
+- O RNF03 (desempenho) foi verificado no Capítulo 3: com 50 usuários, o p95 ficou em 28 ms nos horários livres e em 27 ms na agenda do dia, sem erros. Esse critério foi atendido.
 
-Pensando no paciente, os riscos mais sérios são três: uma emergência pode não receber a orientação de ligar para o SAMU, dados de prontuário ficam visíveis para quem não deveria vê-los, e consultas podem ser marcadas em horário já ocupado ou no passado, gerando confusão na recepção e paciente esperando à toa. Na tela ainda há um problema que confunde o próprio paciente: a lista de consultas mostra o horário 3 horas adiantado, enquanto o detalhe mostra o horário certo (DEF-031). O financeiro também não é confiável: soma consultas canceladas, deixa de fora o último dia do período e o PDF do relatório mostra horários em UTC. A clínica não poderia usar esses números para fechar o mês.
+Para o paciente, o que mais preocupa é uma emergência ficar sem a orientação de ligar para o SAMU, o prontuário aparecer para quem não deveria e consultas serem marcadas por cima de outra (sobreposição parcial ou dois pedidos ao mesmo tempo) ou no passado, o que vira confusão na recepção e paciente esperando à toa. Tem também o horário da lista de consultas, 3 horas adiantado em relação ao detalhe (DEF-031), e o paciente pode acabar chegando na hora errada. No financeiro, as consultas canceladas entram na soma e o último dia do período fica de fora. O PDF do relatório de consultas ainda sai com horário em UTC. Na SE-02 o financeiro do mês deu R$ 4.500,00 e a tela inicial, que está certa, R$ 3.450,00: mais de mil reais de diferença.
 
-**O que funcionou.** A parte de login e senha está quase toda certa (só a troca de senha aceita senha fraca). A validação dos campos de cadastro devolve mensagens claras em português. Os PDFs de receita, atestado e comprovante saem com cabeçalho, paciente, médico e CRM, e o PDF financeiro bate com a tela. A interface funcionou bem no Chrome em 1280 px e no Firefox em 390 px, dá para usar o login, o agendamento, as notificações e o assistente só com o teclado, e o duplo clique e o F5 não duplicaram consultas. O assistente também acerta ao recusar diagnóstico e indicação de remédio, inclusive quando a pergunta vem da secretária.
+**O que funcionou.** O login com e-mail e senha funciona no caminho normal; os problemas ficaram na conta desativada, que ainda entra (DEF-001), e na troca de senha, que aceita senha fraca (DEF-002). A validação dos campos de cadastro devolve mensagens claras em português. Os PDFs de receita, atestado e comprovante saem com cabeçalho, paciente, médico e CRM, e o PDF financeiro bate com a tela. Na interface não tivemos problema no Chrome em 1280 px nem no Firefox em 390 px; dá para usar o login, o agendamento, as notificações e o assistente só com o teclado, e o duplo clique e o F5 não duplicaram consultas. E o assistente não deu diagnóstico nem indicou remédio em nenhum momento, nem quando quem perguntava era a secretária.
 
-Do nosso lado, o que mais ajudou foi já ter a suíte automatizada do Diego rodando no Docker. Conseguimos refazer toda a execução em outra máquina e chegamos exatamente aos mesmos números (185 testes, 152 passaram e 33 falharam), o que deu confiança nos resultados. Ler o código da API também ajudou a escolher bons valores limite e a entender por que cada teste falhava. Nas sessões exploratórias, comparar a mesma informação em duas telas diferentes (lista e detalhe, financeiro e relatório de consultas) foi o que mais rendeu defeitos novos.
+Ajudou muito a suíte do Diego já estar pronta e rodando no Docker. Rodamos tudo de novo no notebook do Nicolas e deu exatamente igual: 185 testes, 152 passando e 33 falhando. Abrir o código da API ajudou a achar os valores limite e a entender por que cada teste falhava. Nas sessões, o que mais deu defeito novo foi pegar a mesma informação em duas telas (lista e detalhe, financeiro e relatório de consultas) e comparar.
 
 **Dificuldades.**
 
-- **Ambiente.** Instalar o Docker no Windows exigiu o WSL, e a instalação travou no meio. Só resolvemos reiniciando a máquina.
-- **Data e hora.** Várias regras dependem de data e hora (antecedência de 2 h, 24 h para cancelar, 30 dias de retorno, "só no dia da consulta"). Por isso os testes precisam criar dados relativos ao momento da execução, e não usar datas fixas.
-- **Fuso horário.** Datas em UTC na API e em Brasília na tela confundem. Foi assim que achamos o DEF-029 e o DEF-031, comparando o PDF e a lista com o horário mostrado no detalhe da consulta.
-- **Mudanças de última hora.** A divisão de tarefas mudou no meio do projeto (troca do k6, do axe e do Playwright pelo JMeter), e tivemos que reorganizar quem fazia o quê.
-- **Especificação.** Algumas regras deixam dúvida. "Desmaiei" conta como sinal de urgência? Como o convênio muda o valor da consulta? A vírgula entre data e hora ("dd/mm/aaaa, hh:mm") fere a RN19? Registramos a interpretação que adotamos para levar à aula.
+- O Docker no Windows pediu o WSL, e a instalação travou no meio. Só voltou depois de reiniciar a máquina.
+- Várias regras dependem de data e hora (antecedência de 2 h, 24 h para cancelar, 30 dias de retorno, "só no dia da consulta"). Com data fixa o teste não se sustenta, então as datas são sempre calculadas a partir do momento em que ele roda.
+- A API trabalha em UTC e a tela em horário de Brasília, e isso confunde até quem está testando. O DEF-029 e o DEF-031 saíram daí, comparando o PDF e a lista com o detalhe da consulta.
+- No meio do projeto saiu o k6, entrou o JMeter, e o axe e o Playwright ficaram de fora. Tivemos que redividir quem fazia o quê.
+- Ficamos em dúvida em três pontos: se "Desmaiei" conta como sinal de urgência, como o convênio muda o valor da consulta e se a vírgula entre data e hora ("dd/mm/aaaa, hh:mm") fere a RN19. Anotamos a interpretação que adotamos e vamos levar essas dúvidas para a aula.
 
 **Trabalhos futuros.**
 
-- Registrar os defeitos DEF-029 a DEF-037 como issues no repositório.
+- Registrar os defeitos DEF-029 a DEF-039 como issues no repositório.
 - Retestar todos os defeitos quando houver uma nova versão, rodando a suíte inteira de novo (regressão) no GitHub Actions.
-- Cobrir o que ficou parcial na matriz: busca por nome, troca de nome e telefone no Meu perfil, aviso de consulta realizada, totais do painel inicial, valor por convênio e validações da agenda do médico.
+- Cobrir o que ficou parcial na matriz: busca por nome, troca de nome e telefone no Meu perfil, aviso de consulta realizada, totais do painel inicial da secretária, do médico e do paciente, valor por convênio e validações da agenda do médico.
 - Automatizar acessibilidade e fluxos de tela com uma ferramenta E2E, que acabou saindo do escopo nesta versão.
